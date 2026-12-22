@@ -58,6 +58,9 @@ html[lang=en] .hero h2,html[lang=en] .body h3{line-height:1.4}
 .social{display:flex;flex-direction:column;align-items:center;gap:4px;min-width:62px;color:var(--txt);text-decoration:none}
 .social span{width:52px;height:52px;border-radius:50%;display:flex;align-items:center;justify-content:center;box-shadow:0 8px 18px #0005;transition:transform .2s}
 .social svg{width:26px;height:26px}.social:hover span{transform:translateY(-4px)}
+.acts button{flex:1;white-space:nowrap;padding:2px 8px}.liked{border-color:#e11d48}
+#view-box>*{margin-bottom:10px}#v-pdf{display:block}
+.comment{border:1px solid var(--line);border-radius:18px;padding:6px 14px;margin-bottom:8px}.comment p{white-space:pre-wrap;overflow-wrap:anywhere}.comment strong{color:var(--gold)}
 </style>
 </head>
 <body>
@@ -103,6 +106,15 @@ html[lang=en] .hero h2,html[lang=en] .body h3{line-height:1.4}
 
 <dialog id="view-box">
   <h3 id="v-title"></h3><img id="v-img" alt=""><p id="v-text"></p>
+  <a id="v-pdf" class="btn pri" target="_blank" rel="noopener" data-i="read"></a>
+  <div class="row acts" id="v-acts"></div>
+  <h3 data-i="comments"></h3>
+  <div id="c-list"></div>
+  <form id="c-form">
+    <input id="c-name" data-p="yourName" maxlength="50" required>
+    <textarea id="c-body" data-p="yourComment" rows="3" maxlength="1000" required></textarea>
+    <button class="pri" id="c-send" data-i="send"></button>
+  </form>
   <button data-close data-i="close"></button>
 </dialog>
 
@@ -117,11 +129,11 @@ const $ = id => document.getElementById(id);
 const EMAIL = "rahmatullahsadat8521@gmail.com";
 const PHONE = "93709096716";   // زنګ، واټساپ او ټلګرام
 
-const K = ['site','hero','free','search','newest','oldest','byname','t_all','t_article','t_image','empty','compiler','name','about','contact','contactText','login','logout','signin','email','pass','upload','uploading','newitem','o_article','o_image','title','text','publish','close','view','read','download','confirm','loadErr','noDelete','noLogin','noPublish','big','dark','light','grey','mail','call','wa','tg'];
+const K = ['site','hero','free','search','newest','oldest','byname','t_all','t_article','t_image','empty','compiler','name','about','contact','contactText','login','logout','signin','email','pass','upload','uploading','newitem','o_article','o_image','title','text','publish','close','view','read','download','confirm','loadErr','noDelete','noLogin','noPublish','big','dark','light','grey','mail','call','wa','tg','comments','yourName','yourComment','send','like','share','copied','socialErr','noComments'];
 const L = {
- ps:['پښتو ډیجیټل کتابتون','انځورونه، لیکنې او PDF کتابونه','ټولو ته وړیا','🔍 د سرلیک نوم ولیکئ...','نوي لومړی','زاړه لومړی','د نوم له مخي','ټول','لیکنې','انځورونه','تر اوسه هیڅ نه دي خپاره سوي.','ترتیب کوونکی','رحمت الله سادات','د دې کتابتون ترتیب او مدیریت','زما سره اړیکه','د پوښتنو او وړاندیزونو لپاره اړیکه ونیسئ.','ادمین ننوتل','وتل','ننوتل','ایمیل','پټ نوم','➕ اپلوډ','اپلوډ کېږي...','نوی توکی','لیکنه','انځور','سرلیک','لیکنه یا تشریح','خپور کړئ','بندول','کتل','لوستل','ډاونلوډ','دا توکی پاک کړو؟','معلومات را نه غلل. انټرنېټ وګورئ.','پاک نه سو: ','ایمیل یا پټ نوم سم نه دی.','خپور نه سو: ','فایل له 50MB څخه لوی دی.','تیاره','روښانه','خړ','ایمیل','زنګ','واټساپ','ټلګرام'],
- fa:['کتابخانه دیجیتال پښتو','تصاویر، نوشته‌ها و کتاب‌های PDF','رایگان برای همه','🔍 عنوان را بنویسید...','جدیدترین','قدیمی‌ترین','بر اساس نام','همه','نوشته‌ها','تصاویر','تا هنوز چیزی نشر نشده است.','ترتیب‌کننده','رحمت‌الله سادات','ترتیب و مدیریت این کتابخانه','تماس با من','برای پرسش‌ها و پیشنهادها تماس بگیرید.','ورود ادمین','خروج','ورود','ایمیل','رمز عبور','➕ آپلود','در حال آپلود...','مورد جدید','نوشته','تصویر','عنوان','نوشته یا توضیحات','نشر کنید','بستن','دیدن','خواندن','دانلود','این مورد حذف شود؟','معلومات دریافت نشد. انترنت را بررسی کنید.','حذف نشد: ','ایمیل یا رمز عبور درست نیست.','نشر نشد: ','فایل بزرگتر از 50MB است.','تاریک','روشن','خاکستری','ایمیل','تماس','واتساپ','تلگرام'],
- en:['Pashto Digital Library','Images, articles and PDF books','Free for everyone','🔍 Search by title...','Newest first','Oldest first','By name','All','Articles','Images','Nothing has been published yet.','Compiled by','Rahmatullah Sadat','Compiler and manager of this library','Contact me','Get in touch with questions and suggestions.','Admin login','Log out','Sign in','Email','Password','➕ Upload','Uploading...','New item','Article','Image','Title','Text or description','Publish','Close','View','Read','Download','Delete this item?','Could not load. Check your internet.','Could not delete: ','Wrong email or password.','Could not publish: ','The file is larger than 50MB.','Dark','White','Grey','Email','Call','WhatsApp','Telegram']
+ ps:['پښتو ډیجیټل کتابتون','انځورونه، لیکنې او PDF کتابونه','ټولو ته وړیا','🔍 د سرلیک نوم ولیکئ...','نوي لومړی','زاړه لومړی','د نوم له مخي','ټول','لیکنې','انځورونه','تر اوسه هیڅ نه دي خپاره سوي.','ترتیب کوونکی','رحمت الله سادات','د دې کتابتون ترتیب او مدیریت','زما سره اړیکه','د پوښتنو او وړاندیزونو لپاره اړیکه ونیسئ.','ادمین ننوتل','وتل','ننوتل','ایمیل','پټ نوم','➕ اپلوډ','اپلوډ کېږي...','نوی توکی','لیکنه','انځور','سرلیک','لیکنه یا تشریح','خپور کړئ','بندول','کتل','لوستل','ډاونلوډ','دا توکی پاک کړو؟','معلومات را نه غلل. انټرنېټ وګورئ.','پاک نه سو: ','ایمیل یا پټ نوم سم نه دی.','خپور نه سو: ','فایل له 50MB څخه لوی دی.','تیاره','روښانه','خړ','ایمیل','زنګ','واټساپ','ټلګرام','کمینټونه','ستاسو نوم','خپل کمینټ ولیکئ...','ولېږئ','لایک','شریک کړئ','لینک کاپي سو.','دا کار ونه سو. بیا هڅه وکړئ.','لا کوم کمینټ نسته.'],
+ fa:['کتابخانه دیجیتال پښتو','تصاویر، نوشته‌ها و کتاب‌های PDF','رایگان برای همه','🔍 عنوان را بنویسید...','جدیدترین','قدیمی‌ترین','بر اساس نام','همه','نوشته‌ها','تصاویر','تا هنوز چیزی نشر نشده است.','ترتیب‌کننده','رحمت‌الله سادات','ترتیب و مدیریت این کتابخانه','تماس با من','برای پرسش‌ها و پیشنهادها تماس بگیرید.','ورود ادمین','خروج','ورود','ایمیل','رمز عبور','➕ آپلود','در حال آپلود...','مورد جدید','نوشته','تصویر','عنوان','نوشته یا توضیحات','نشر کنید','بستن','دیدن','خواندن','دانلود','این مورد حذف شود؟','معلومات دریافت نشد. انترنت را بررسی کنید.','حذف نشد: ','ایمیل یا رمز عبور درست نیست.','نشر نشد: ','فایل بزرگتر از 50MB است.','تاریک','روشن','خاکستری','ایمیل','تماس','واتساپ','تلگرام','نظرها','نام شما','نظر خود را بنویسید...','ارسال','پسندیدن','اشتراک','لینک کاپی شد.','انجام نشد. دوباره کوشش کنید.','هنوز نظری نیست.'],
+ en:['Pashto Digital Library','Images, articles and PDF books','Free for everyone','🔍 Search by title...','Newest first','Oldest first','By name','All','Articles','Images','Nothing has been published yet.','Compiled by','Rahmatullah Sadat','Compiler and manager of this library','Contact me','Get in touch with questions and suggestions.','Admin login','Log out','Sign in','Email','Password','➕ Upload','Uploading...','New item','Article','Image','Title','Text or description','Publish','Close','View','Read','Download','Delete this item?','Could not load. Check your internet.','Could not delete: ','Wrong email or password.','Could not publish: ','The file is larger than 50MB.','Dark','White','Grey','Email','Call','WhatsApp','Telegram','Comments','Your name','Write your comment...','Send','Like','Share','Link copied.','That did not work. Try again.','No comments yet.']
 };
 let lang = 'ps', theme = 'dark';
 try { lang = localStorage.getItem('lang') || lang; theme = localStorage.getItem('theme') || theme; } catch(e) {}
@@ -206,20 +218,98 @@ function card(i) {
     row.append(a);
   }
   if (token) { const d = el('button','del','🗑'); d.onclick = () => remove(i); row.append(d); }
-  b.append(row); c.append(b);
+  const acts = el('div','row acts'); drawActions(acts, i);
+  b.append(row, acts); c.append(b);
   return c;
 }
 function openItem(i) {
-  if (i.type === 'pdf') return void window.open(fileUrl(i.file_path), '_blank');
+  current = i;
   $('v-title').textContent = i.title;
   $('v-text').textContent = i.body || '';
   $('v-img').hidden = i.type !== 'image';
   if (i.type === 'image') $('v-img').src = fileUrl(i.file_path);
+  $('v-pdf').hidden = i.type !== 'pdf';
+  if (i.type === 'pdf') $('v-pdf').href = fileUrl(i.file_path);
+  $('c-list').replaceChildren();
+  $('c-body').value = '';
+  drawActions($('v-acts'), i);
+  loadComments();
   $('view-box').showModal();
 }
+// ===== لایک، کمینټ او شریکول =====
+let stats = {}, current = null, visitor = null;
+try { visitor = localStorage.getItem('visitor'); } catch(e) {}
+if (!visitor) {
+  visitor = '10000000-1000-4000-8000-100000000000'.replace(/[018]/g, c => (c ^ crypto.getRandomValues(new Uint8Array(1))[0] & 15 >> c / 4).toString(16));
+  save('visitor', visitor);
+}
+const post = (path, data) => api(path, {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify(data)});
+async function loadStats() {
+  try {
+    const rows = await post('/rest/v1/rpc/post_stats', {p_visitor: visitor});
+    stats = Object.fromEntries(rows.map(r => [r.item_id, r]));
+  } catch(e) {}
+  render();
+  if (current) drawActions($('v-acts'), current);
+}
+function drawActions(box, i) {
+  const s = stats[i.id] || {likes:0, comments:0, mine:false};
+  const like = el('button', s.mine ? 'liked' : '', (s.mine ? '❤️ ' : '🤍 ') + s.likes);
+  like.type = 'button'; like.title = T('like');
+  like.onclick = async () => {
+    like.disabled = true;
+    try { await post('/rest/v1/rpc/toggle_like', {p_item: i.id, p_visitor: visitor}); await loadStats(); }
+    catch(e) { alert(T('socialErr')); like.disabled = false; }
+  };
+  const com = el('button','', '💬 ' + s.comments);
+  com.title = T('comments'); com.onclick = () => openItem(i);
+  const share = el('button','', '↗️ ' + T('share'));
+  share.onclick = () => sharePost(i);
+  box.replaceChildren(like, com, share);
+}
+async function sharePost(i) {
+  const url = location.origin + location.pathname + '?post=' + i.id;
+  if (navigator.share) return void navigator.share({title: i.title, url}).catch(() => {});
+  try { await navigator.clipboard.writeText(url); alert(T('copied')); } catch(e) { prompt(T('share'), url); }
+}
+async function loadComments() {
+  const id = current.id;
+  let rows = [];
+  try { rows = await api('/rest/v1/comments?item_id=eq.' + id + '&order=created_at.asc'); }
+  catch(e) { return $('c-list').replaceChildren(el('p','clip',T('socialErr'))); }
+  if (current.id !== id) return;
+  $('c-list').replaceChildren(...(rows.length ? rows.map(c => {
+    const d = el('div','comment');
+    d.append(el('strong','',c.name), el('p','',c.body));
+    if (token) {
+      const x = el('button','del','🗑');
+      x.onclick = async () => {
+        if (!confirm(T('confirm'))) return;
+        try { await api('/rest/v1/comments?id=eq.' + c.id, {method:'DELETE'}); } catch(e) { alert(T('noDelete') + e.message); }
+        loadComments(); loadStats();
+      };
+      d.append(x);
+    }
+    return d;
+  }) : [el('p','clip',T('noComments'))]));
+}
+$('c-form').onsubmit = async e => {
+  e.preventDefault();
+  const name = $('c-name').value.trim(), body = $('c-body').value.trim();
+  if (!name || !body) return;
+  $('c-send').disabled = true;
+  try { await post('/rest/v1/comments', {item_id: current.id, name, body}); $('c-body').value = ''; loadComments(); loadStats(); }
+  catch(err) { alert(T('socialErr')); }
+  $('c-send').disabled = false;
+};
+let shared = new URLSearchParams(location.search).get('post');
+
 async function load() {
   if (!ready) return render();
-  try { items = await api('/rest/v1/items?select=*&order=created_at.desc'); render(); }
+  try { items = await api('/rest/v1/items?select=*&order=created_at.desc'); render(); await loadStats();
+    const found = items.find(i => String(i.id) === shared); shared = null;
+    if (found) openItem(found);
+  }
   catch(e) { $('empty').textContent = T('loadErr'); }
 }
 async function remove(i) {
