@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="ps" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>پښتو ډیجیټل کتابتون</title>
+<style>
+:root{--bg:#020617;--card:#0f172a;--line:#1e293b;--txt:#f1f5f9;--muted:#94a3b8;--pri:#4f46e5;--ok:#3f8f6b;--soft:#1e293b}
+.light{--bg:#f8fafc;--card:#fff;--line:#e2e8f0;--txt:#1e293b;--muted:#64748b;--soft:#eef2f7}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--txt);font-family:'Vazirmatn','Noto Sans Arabic',Tahoma,sans-serif;line-height:1.8}
+header{position:sticky;top:0;z-index:5;background:var(--card);border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 16px}
+h1{font-size:18px;color:#818cf8}
+button,.btn{font:inherit;font-size:14px;font-weight:700;border:0;border-radius:14px;padding:9px 16px;cursor:pointer;background:var(--soft);color:var(--txt);text-decoration:none;text-align:center}
+.pri{background:var(--pri);color:#fff}.ok{background:var(--ok);color:#fff}.del{background:#be123c;color:#fff}
+main{max-width:1100px;margin:auto;padding:24px 16px}
+.hero{text-align:center;margin-bottom:20px}.hero h2{font-size:24px}.hero p{color:var(--muted)}
+input,select,textarea{font:inherit;width:100%;padding:12px 16px;border-radius:14px;border:1px solid var(--line);background:var(--card);color:var(--txt)}
+.tabs{display:flex;gap:8px;margin:16px 0;overflow-x:auto;justify-content:safe center}.tabs button{white-space:nowrap}.tabs .on{background:var(--pri);color:#fff}
+.grid{display:grid;gap:18px;grid-template-columns:repeat(auto-fill,minmax(270px,1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:24px;overflow:hidden;display:flex;flex-direction:column}
+.thumb{width:100%;height:210px;object-fit:cover;display:flex;align-items:center;justify-content:center;font-size:64px;background:var(--soft)}
+.body{padding:16px;flex:1;display:flex;flex-direction:column;gap:6px}
+.body small{color:var(--muted)}.body h3{font-size:17px}
+.clip{color:var(--muted);font-size:14px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.row{display:flex;gap:8px;margin-top:auto;padding-top:10px}.row>*{flex:1}
+#empty{text-align:center;color:var(--muted);padding:50px 10px}
+dialog{margin:auto;width:min(94vw,640px);max-height:90vh;border:1px solid var(--line);border-radius:22px;background:var(--card);color:var(--txt);padding:18px}
+dialog::backdrop{background:#000b}
+dialog form{display:flex;flex-direction:column;gap:12px}
+#v-img{max-width:100%;border-radius:14px}#v-text{white-space:pre-wrap;margin:12px 0}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<header>
+  <h1>📚 پښتو ډیجیټل کتابتون</h1>
+  <div>
+    <button id="theme">☀️</button>
+    <button id="add" class="ok" hidden>➕ اپلوډ</button>
+    <button id="auth" class="pri">ادمین ننوتل</button>
+  </div>
+</header>
+<main>
+  <div class="hero"><h2>انځورونه، لیکنې او PDF کتابونه</h2><p>ټولو ته وړیا</p></div>
+  <input id="search" placeholder="🔍 د سرلیک نوم ولیکئ...">
+  <div class="tabs" id="tabs">
+    <button data-t="all" class="on">ټول</button><button data-t="article">لیکنې</button><button data-t="image">انځورونه</button><button data-t="pdf">PDF</button>
+  </div>
+  <div class="grid" id="grid"></div>
+  <div id="empty">تر اوسه هیڅ نه دي خپاره سوي.</div>
+</main>
+
+<dialog id="login-box"><form id="login-form">
+  <h3>ادمین ننوتل</h3>
+  <input id="email" type="email" placeholder="ایمیل" required dir="ltr">
+  <input id="pass" type="password" placeholder="پټ نوم" required dir="ltr">
+  <button class="pri">ننوتل</button><button type="button" data-close>بندول</button>
+</form></dialog>
+
+<dialog id="add-box"><form id="add-form">
+  <h3>نوی توکی</h3>
+  <select id="type"><option value="article">لیکنه</option><option value="image">انځور</option><option value="pdf">PDF</option></select>
+  <input id="title" placeholder="سرلیک" required>
+  <input id="file" type="file" hidden>
+  <textarea id="text" rows="7" placeholder="لیکنه یا تشریح"></textarea>
+  <button class="pri" id="publish">خپور کړئ</button><button type="button" data-close>بندول</button>
+</form></dialog>
+
+<dialog id="view-box">
+  <h3 id="v-title"></h3><img id="v-img" alt=""><p id="v-text"></p>
+  <button data-close>بندول</button>
+</dialog>
+
+<script>
+// ===== دلته خپل معلومات ولیکئ =====
+const SUPABASE_URL = "https://pjidjqvtkrkzlaehyeae.supabase.co";   // لکه https://abcd.supabase.co
+const SUPABASE_KEY = "sb_publishable_gyvQN4LMYUPFhKSVtWtC-w_OQsNSMMY";   // publishable (anon) key — هیڅکله secret key مه لیکئ
+// ===================================
+
+const $ = id => document.getElementById(id);
+const ready = SUPABASE_URL && SUPABASE_KEY;
+const icons = {article:'📝', image:'🖼️', pdf:'📄'};
+let items = [], filter = 'all', token = null;
+try { token = sessionStorage.getItem('token'); } catch(e) {}
+
+async function api(path, opts = {}) {
+  const headers = {apikey: SUPABASE_KEY, ...opts.headers};
+  if (token) headers.Authorization = 'Bearer ' + token;
+  const r = await fetch(SUPABASE_URL + path, {...opts, headers});
+  if (!r.ok) {
+    if (token && (r.status === 401 || r.status === 403)) setToken(null);
+    throw new Error(await r.text());
+  }
+  const t = await r.text();
+  return t ? JSON.parse(t) : null;
+}
+function setToken(t) {
+  token = t;
+  try { t ? sessionStorage.setItem('token', t) : sessionStorage.removeItem('token'); } catch(e) {}
+  $('add').hidden = !t;
+  $('auth').textContent = t ? 'وتل' : 'ادمین ننوتل';
+  render();
+}
+const fileUrl = p => SUPABASE_URL + '/storage/v1/object/public/files/' + p;
+
+function el(tag, cls, text) {
+  const e = document.createElement(tag);
+  if (cls) e.className = cls;
+  if (text) e.textContent = text;
+  return e;
+}
+function render() {
+  const q = $('search').value.trim().toLowerCase();
+  const list = items.filter(i => (filter === 'all' || i.type === filter) && i.title.toLowerCase().includes(q));
+  $('grid').replaceChildren(...list.map(card));
+  $('empty').hidden = list.length > 0;
+}
+function card(i) {
+  const c = el('div','card'), b = el('div','body'), row = el('div','row');
+  if (i.type === 'image') { const img = el('img','thumb'); img.src = fileUrl(i.file_path); img.loading = 'lazy'; c.append(img); }
+  else c.append(el('div','thumb',icons[i.type]));
+  b.append(el('small','',new Date(i.created_at).toLocaleDateString('fa-AF')), el('h3','',i.title), el('p','clip',i.body));
+  const view = el('button','', i.type === 'pdf' ? 'لوستل' : 'کتل');
+  view.onclick = () => openItem(i);
+  row.append(view);
+  if (i.file_path) {
+    const a = el('a','btn ok','ډاونلوډ');
+    a.href = fileUrl(i.file_path) + '?download=' + encodeURIComponent(i.title + '.' + i.file_path.split('.').pop());
+    row.append(a);
+  }
+  if (token) { const d = el('button','del','🗑'); d.onclick = () => remove(i); row.append(d); }
+  b.append(row); c.append(b);
+  return c;
+}
+function openItem(i) {
+  if (i.type === 'pdf') return void window.open(fileUrl(i.file_path), '_blank');
+  $('v-title').textContent = i.title;
+  $('v-text').textContent = i.body || '';
+  $('v-img').hidden = i.type !== 'image';
+  if (i.type === 'image') $('v-img').src = fileUrl(i.file_path);
+  $('view-box').showModal();
+}
+async function load() {
+  if (!ready) return render();
+  try { items = await api('/rest/v1/items?select=*&order=created_at.desc'); render(); }
+  catch(e) { $('empty').textContent = 'معلومات را نه غلل. انټرنېټ وګورئ.'; }
+}
+async function remove(i) {
+  if (!confirm('دا توکی پاک کړو؟')) return;
+  try {
+    await api('/rest/v1/items?id=eq.' + i.id, {method:'DELETE'});
+    if (i.file_path) await api('/storage/v1/object/files/' + i.file_path, {method:'DELETE'});
+  } catch(e) { alert('پاک نه سو: ' + e.message); }
+  load();
+}
+
+$('auth').onclick = () => {
+  if (token) return setToken(null);
+  if (!ready) return alert('لومړی په کوډ کي SUPABASE_URL او SUPABASE_KEY ولیکئ.');
+  $('login-box').showModal();
+};
+$('login-form').onsubmit = async e => {
+  e.preventDefault();
+  try {
+    const d = await api('/auth/v1/token?grant_type=password', {method:'POST', headers:{'Content-Type':'application/json'},
+      body: JSON.stringify({email: $('email').value, password: $('pass').value})});
+    setToken(d.access_token); $('pass').value = ''; $('login-box').close();
+  } catch(err) { alert('ایمیل یا پټ نوم سم نه دی.'); }
+};
+function typeChanged() {
+  const t = $('type').value;
+  $('file').hidden = t === 'article';
+  $('file').required = t !== 'article';
+  $('file').accept = t === 'image' ? 'image/*' : 'application/pdf';
+  $('file').value = '';
+  $('text').required = t === 'article';
+}
+$('type').onchange = typeChanged;
+$('add').onclick = () => { $('add-form').reset(); typeChanged(); $('add-box').showModal(); };
+$('add-form').onsubmit = async e => {
+  e.preventDefault();
+  const type = $('type').value, f = $('file').files[0];
+  let path = null;
+  $('publish').disabled = true; $('publish').textContent = 'اپلوډ کېږي...';
+  try {
+    if (type !== 'article') {
+      if (f.size > 50 * 1024 * 1024) throw new Error('فایل له 50MB څخه لوی دی.');
+      const ext = type === 'pdf' ? 'pdf' : (f.name.split('.').pop() || 'jpg').replace(/[^a-z0-9]/gi,'').toLowerCase();
+      const name = Date.now() + '-' + Math.random().toString(36).slice(2,8) + '.' + ext;
+      await api('/storage/v1/object/files/' + name, {method:'POST', headers:{'Content-Type': f.type}, body: f});
+      path = name;
+    }
+    await api('/rest/v1/items', {method:'POST', headers:{'Content-Type':'application/json'},
+      body: JSON.stringify({type, title: $('title').value, body: $('text').value, file_path: path})});
+    $('add-box').close(); load();
+  } catch(err) { alert('خپور نه سو: ' + err.message); }
+  $('publish').disabled = false; $('publish').textContent = 'خپور کړئ';
+};
+document.querySelectorAll('[data-close]').forEach(b => b.onclick = () => b.closest('dialog').close());
+$('tabs').onclick = e => {
+  if (!e.target.dataset.t) return;
+  filter = e.target.dataset.t;
+  [...$('tabs').children].forEach(b => b.classList.toggle('on', b === e.target));
+  render();
+};
+$('search').oninput = render;
+$('theme').onclick = () => document.documentElement.classList.toggle('light');
+setToken(token); load();
+</script>
+</body>
+</html>
