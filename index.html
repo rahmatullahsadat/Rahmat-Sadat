@@ -4,89 +4,146 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>پښتو ډیجیټل کتابتون</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Scheherazade+New:wght@400;700&family=Noto+Naskh+Arabic:wght@400;700&family=Noto+Nastaliq+Urdu:wght@400;700&family=Tinos:wght@400;700&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#07111f;--card:#0e1c30;--line:#24375399;--txt:#f4efe3;--muted:#a9b4c6;--gold:#e0b458;--gold2:#f6dc99;--soft:#17294380;--head:#07111fd9}
-.grey{--bg:#2b2e33;--card:#383c43;--line:#5a5f6999;--txt:#f1f1f1;--muted:#c2c5cc;--gold:#e8c06a;--gold2:#f6dc99;--soft:#474c55;--head:#2b2e33e6}
-.grey .hero,.grey .thumb{background:linear-gradient(160deg,#474c55,#33373d)}
-.light .thumb{background:#efe3c4}
-.light{--bg:#f7f2e7;--card:#fffdf8;--line:#d9c79e99;--txt:#1d2a3f;--muted:#5f6b7f;--gold:#9a6d13;--gold2:#b98a2a;--soft:#efe5cc;--head:#f7f2e7e6}
+/* پښتو فونټ: BahijBadr.ttf په GitHub کي د index.html تر څنګ کښېږدئ */
+@font-face{font-family:'BahijBadrWeb';src:local('Bahij Badr'),url('BahijBadr.ttf') format('truetype');font-display:swap}
+:root{--bg:#0b1220;--card:#131d30;--line:#26344e;--txt:#eef1f7;--muted:#96a2b8;--gold:#d9ad55;--soft:#1c2941;--head:#0f1829f2;
+--font:'BahijBadrWeb','Scheherazade New','Noto Naskh Arabic',serif;--lh:1.9;--r:10px}
+.light{--bg:#f3f4f7;--card:#fff;--line:#dde1e8;--txt:#18233a;--muted:#616c80;--gold:#8f6510;--soft:#eef0f5;--head:#fffffff2}
+.grey{--bg:#2a2d31;--card:#35393f;--line:#4b5058;--txt:#f0f0f0;--muted:#b9bdc4;--gold:#e3bb6a;--soft:#42474e;--head:#303338f2}
+html[lang=fa]{--font:'Noto Nastaliq Urdu',serif;--lh:2.4}
+html[lang=en]{--font:'Times New Roman','Tinos',serif;--lh:1.55}
 *{box-sizing:border-box;margin:0;padding:0}
-body{background:var(--bg);color:var(--txt);font-family:'Noto Nastaliq Urdu','Noto Naskh Arabic',serif;line-height:2.3;min-height:100vh;
-background-image:radial-gradient(900px 500px at 50% -120px,#1f4a7a66,transparent),radial-gradient(circle at 1px 1px,#e0b45822 1px,transparent 0);background-size:auto,26px 26px}
-header{position:sticky;top:0;z-index:5;background:var(--head);backdrop-filter:blur(14px);border-bottom:1px solid var(--line);display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px 10px;padding:8px 16px}
-h1{font-size:19px;color:var(--gold)}
-header div{display:flex;gap:8px}
-button,.btn{font:inherit;font-size:14px;font-weight:600;line-height:2.2;border:1px solid var(--line);border-radius:999px;padding:2px 18px;cursor:pointer;background:var(--soft);color:var(--txt);text-decoration:none;text-align:center;transition:transform .2s,box-shadow .2s}
-button:active,.btn:active{transform:scale(.95)}
-.pri,.tabs .on{background:linear-gradient(135deg,#f6dc99,#c9952f);color:#1b1404;border-color:transparent;box-shadow:0 6px 18px #e0b45840}
-.ok{background:#1f7a5c;color:#fff;border-color:transparent}.del{background:#a3213b;color:#fff;flex:0 0 auto!important}
-main{max-width:1100px;margin:auto;padding:22px 16px 40px}
-.hero{text-align:center;margin-bottom:22px;padding:30px 18px;border:1px solid var(--line);border-radius:30px;background:linear-gradient(160deg,#16335699,#0e1c3033);box-shadow:inset 0 0 0 5px #e0b45814}
-.light .hero{background:linear-gradient(160deg,#fffdf8,#efe0b8)}
-.hero h2{font-size:25px;color:var(--gold2);line-height:2.4}.hero p{color:var(--muted)}
-.hero::after{content:"\2726  \2726  \2726";display:block;color:var(--gold);letter-spacing:6px;line-height:1.5}
-input,select,textarea{font:inherit;line-height:2.2;width:100%;padding:8px 20px;border-radius:20px;border:1px solid var(--line);background:var(--card);color:var(--txt);outline:0}
-input:focus,select:focus,textarea:focus{border-color:var(--gold);box-shadow:0 0 0 3px #e0b45833}
-.tabs{display:flex;gap:8px;margin:18px 0;overflow-x:auto;justify-content:safe center;padding-bottom:4px}.tabs button{white-space:nowrap}
-.grid{display:grid;gap:22px;grid-template-columns:repeat(auto-fill,minmax(270px,1fr))}
-.card{background:var(--card);border:1px solid var(--line);border-radius:26px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 14px 34px #0004;transition:transform .25s,border-color .25s;animation:up .5s ease both}
-.card:hover{transform:translateY(-5px);border-color:var(--gold)}
-@keyframes up{from{opacity:0;transform:translateY(16px)}}
-.thumb{width:100%;height:220px;object-fit:cover;display:flex;align-items:center;justify-content:center;font-size:70px;background:linear-gradient(135deg,#183a63,#0b1729);border-bottom:3px solid var(--gold)}
-.body{padding:14px 18px 18px;flex:1;display:flex;flex-direction:column;gap:4px}
-.body small{color:var(--gold);font-size:12px}.body h3{font-size:18px;line-height:2.4}
-.clip{color:var(--muted);font-size:14px;line-height:2.5;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.row{display:flex;gap:8px;margin-top:auto;padding-top:10px}.row>*{flex:1}
-#empty{text-align:center;color:var(--muted);padding:44px 14px;border:2px dashed var(--line);border-radius:26px}
-dialog{margin:auto;width:min(94vw,640px);max-height:90vh;border:1px solid var(--gold);border-radius:28px;background:var(--card);color:var(--txt);padding:20px}
-dialog::backdrop{background:#000c;backdrop-filter:blur(4px)}
+body{background:var(--bg);color:var(--txt);font-family:var(--font);font-size:16px;line-height:var(--lh);min-height:100vh;display:flex;flex-direction:column}
+button,input,select,textarea,.btn{font:inherit;color:inherit}
+button,.btn{cursor:pointer;border:1px solid var(--line);background:var(--soft);border-radius:var(--r);padding:4px 16px;text-decoration:none;text-align:center}
+button:disabled{opacity:.6}
+.pri{background:var(--gold);border-color:var(--gold);color:#14100a;font-weight:700}
+.light .pri{color:#fff}
+input,select,textarea{width:100%;padding:8px 14px;border-radius:var(--r);border:1px solid var(--line);background:var(--card);outline:0}
+input:focus,textarea:focus,select:focus{border-color:var(--gold)}
+svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+header{position:sticky;top:0;z-index:5;background:var(--head);border-bottom:1px solid var(--line)}
+.wrap{max-width:1160px;margin:auto;width:100%;padding-inline:16px}
+header .wrap{display:flex;align-items:center;gap:12px;min-height:60px}
+.icon{background:none;border:0;padding:8px;display:flex}
+h1{font-size:18px;flex:1;color:var(--gold);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#me{display:flex;align-items:center;gap:8px;background:none;border:0;padding:4px 0;max-width:45%}
+#me span:last-child{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:14px}
+.ava{width:36px;height:36px;border-radius:50%;background:var(--gold);color:#14100a;display:flex;align-items:center;justify-content:center;flex:none;background-size:cover;background-position:center;font-weight:700;line-height:1}
+.ava.big{width:96px;height:96px;font-size:36px;margin:auto}
+main{flex:1;padding-block:20px 40px}
+.hero{padding:6px 0 16px}.hero h2{font-size:clamp(22px,4vw,34px)}.hero p{color:var(--muted)}
+.bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.bar input{flex:1 1 220px;width:auto}.bar select{width:auto}
+.tabs{display:flex;gap:4px;margin:14px 0;overflow-x:auto;border-bottom:1px solid var(--line)}
+.tabs button{background:none;border:0;border-bottom:3px solid transparent;border-radius:0;white-space:nowrap;color:var(--muted)}
+.tabs .on{border-color:var(--gold);color:var(--txt);font-weight:700}
+.grid{display:grid;gap:18px;grid-template-columns:repeat(auto-fill,minmax(min(100%,310px),1fr));align-items:start}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;min-width:0}
+.thumb{display:block;width:100%;height:230px;object-fit:cover;object-position:top;border-radius:11px 11px 0 0;background:var(--soft);cursor:pointer}
+div.thumb{display:flex;align-items:center;justify-content:center;color:var(--muted);font:700 28px sans-serif;overflow:hidden}
+canvas.thumb{object-fit:cover}
+.body{padding:12px 16px}
+.meta{color:var(--muted);font-size:12px;display:flex;justify-content:space-between}
+.body h3{font-size:18px;overflow-wrap:anywhere;cursor:pointer}
+.clip{color:var(--muted);white-space:pre-line;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.text .clip{-webkit-line-clamp:7;color:var(--txt)}
+.tools{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}.tools>*{font-size:14px}
+.del{color:#f0647a}
+.acts{position:relative;display:flex;flex-wrap:wrap;gap:6px;padding:8px 12px;border-top:1px solid var(--line);align-items:center;font-family:system-ui,sans-serif}
+.pill{display:inline-flex;align-items:center;gap:4px;height:30px;padding:0 10px;border-radius:15px;font-size:13px;line-height:1}
+.pill.mine{border-color:var(--gold);background:color-mix(in srgb,var(--gold) 22%,transparent)}
+.acts .share{margin-inline-start:auto}
+html[dir=rtl] .share svg{transform:scaleX(-1)}
+.picker{position:absolute;bottom:100%;inset-inline-start:8px;display:flex;gap:2px;background:var(--card);border:1px solid var(--line);border-radius:24px;padding:4px;box-shadow:0 8px 24px #0006;z-index:3;animation:pop .15s ease}
+.picker button{border:0;background:none;padding:0;width:36px;height:36px;font-size:23px;line-height:1;transition:transform .15s}
+.picker button:hover{transform:scale(1.3)}
+@keyframes pop{from{opacity:0;transform:translateY(6px)}}
+#empty{text-align:center;color:var(--muted);padding:40px 12px;border:1px dashed var(--line);border-radius:12px}
+html[lang=ps] body{font-size:19px}html[lang=ps] .body h3{font-size:22px}
+footer{direction:ltr;text-align:center;padding:16px;border-top:1px solid var(--line);color:var(--muted);font:15px 'Times New Roman',Tinos,serif}
+dialog{margin:auto;width:min(94vw,620px);max-height:92vh;border:1px solid var(--line);border-radius:14px;background:var(--card);color:var(--txt);padding:18px}
+dialog::backdrop{background:#000a}
+dialog form{display:flex;flex-direction:column;gap:10px}
 dialog h3{color:var(--gold)}
-dialog form{display:flex;flex-direction:column;gap:12px}
-#v-img{max-width:100%;border-radius:18px}#v-text{white-space:pre-wrap;margin:12px 0;line-height:2.8}
+#drawer{margin:0;margin-inline-end:auto;inset-inline-start:0;inset-inline-end:auto;width:min(82vw,310px);height:100%;max-height:100%;border-radius:0;padding:0}
+html[dir=rtl] #drawer{left:auto;right:0}
+html[dir=ltr] #drawer{left:0;right:auto}
+#drawer[open]{display:flex;flex-direction:column;animation:fade .2s}
+@keyframes fade{from{opacity:0}}
+.dhead{display:flex;align-items:center;gap:10px;padding:14px;border-bottom:1px solid var(--line)}.dhead strong{flex:1;overflow-wrap:anywhere}
+.menu{display:flex;flex-direction:column;padding:8px}
+.menu>button{display:flex;align-items:center;gap:12px;border:0;background:none;text-align:start;padding:6px 10px}
+.menu>button:hover{background:var(--soft)}
+.menu label{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:6px 10px}.menu select{width:auto;padding:2px 10px}
+.about{margin-top:auto;border-top:1px solid var(--line);padding:12px 16px;text-align:center}.about small{color:var(--muted)}
+.links{display:flex;justify-content:space-around;margin-top:8px}
+.social{display:flex;flex-direction:column;align-items:center;gap:2px;text-decoration:none;color:inherit;font-size:12px}
+.social span{width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff}
+#profile{text-align:center}#profile input[type=file]{display:none}
+.filebtn{display:inline-block;border:1px solid var(--line);border-radius:var(--r);padding:4px 16px;cursor:pointer;background:var(--soft)}
+.preview img,.preview canvas,#v-media img,#v-media canvas{display:block;max-width:100%;max-height:60vh;margin:auto;border-radius:var(--r)}
+.preview img,.preview canvas{max-height:260px}
+.preview p{text-align:center;color:var(--muted);font-size:13px;overflow-wrap:anywhere}
+#v-text{white-space:pre-wrap;overflow-wrap:anywhere;margin:10px 0}
+#v-box>*{margin-bottom:10px}#v-box .acts{border-bottom:1px solid var(--line);padding-inline:0}
+.comment{display:flex;gap:8px;margin-bottom:8px;align-items:flex-start}
+.bubble{background:var(--soft);border-radius:14px;padding:4px 12px;min-width:0;overflow-wrap:anywhere;white-space:pre-wrap}.bubble strong{display:block;font-size:13px;color:var(--gold)}
+.chips{display:flex;gap:6px;overflow-x:auto;padding-bottom:2px}.chips button{white-space:nowrap;border-radius:15px;font-size:14px;padding:0 12px}
+.end{display:flex;justify-content:flex-end}
 [hidden]{display:none!important}
-.pick{width:auto;padding:0 10px;font-size:13px;border-radius:999px}
-.bar{display:flex;gap:8px;flex-wrap:wrap}.bar input{flex:1 1 200px;width:auto}.bar select{width:auto}
-.info{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));margin-top:34px}
-.info section{background:var(--card);border:1px solid var(--line);border-radius:26px;padding:18px;text-align:center}
-.info h3{color:var(--gold)}.info p{color:var(--muted)}.links{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:10px}
-footer{direction:ltr;text-align:center;padding:18px;border-top:1px solid var(--line);color:var(--muted);font:14px system-ui,sans-serif}
-html[lang=en] body,html[lang=en] button,html[lang=en] .btn,html[lang=en] input,html[lang=en] select,html[lang=en] textarea{font-family:system-ui,sans-serif;line-height:1.7}
-html[lang=en] .hero h2,html[lang=en] .body h3{line-height:1.4}
-.social{display:flex;flex-direction:column;align-items:center;gap:4px;min-width:62px;color:var(--txt);text-decoration:none}
-.social span{width:52px;height:52px;border-radius:50%;display:flex;align-items:center;justify-content:center;box-shadow:0 8px 18px #0005;transition:transform .2s}
-.social svg{width:26px;height:26px}.social:hover span{transform:translateY(-4px)}
-.acts button{flex:1;white-space:nowrap;padding:2px 8px}.liked{border-color:#e11d48}
-#view-box>*{margin-bottom:10px}#v-pdf{display:block}
-.comment{border:1px solid var(--line);border-radius:18px;padding:6px 14px;margin-bottom:8px}.comment p{white-space:pre-wrap;overflow-wrap:anywhere}.comment strong{color:var(--gold)}
 </style>
 </head>
 <body>
-<header>
-  <h1>📚 <span data-i="site"></span></h1>
-  <div>
-    <select id="theme" class="pick"><option value="dark" data-i="dark"></option><option value="light" data-i="light"></option><option value="grey" data-i="grey"></option></select>
-    <select id="lang" class="pick"><option value="ps">پښتو</option><option value="fa">دری</option><option value="en">English</option></select>
-    <button id="add" class="ok" hidden data-i="upload"></button>
-    <button id="auth" class="pri"></button>
-  </div>
-</header>
-<main>
+<header><div class="wrap">
+  <button class="icon" id="menu-btn" aria-label="Menu"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+  <h1 data-i="site"></h1>
+  <button id="me"><span class="ava" id="me-ava"></span><span id="me-name"></span></button>
+</div></header>
+
+<main class="wrap">
   <div class="hero"><h2 data-i="hero"></h2><p data-i="free"></p></div>
-  <div class="bar"><input id="search" data-p="search"><select id="sort"><option value="new" data-i="newest"></option><option value="old" data-i="oldest"></option><option value="az" data-i="byname"></option></select></div>
+  <div class="bar">
+    <input id="search" data-p="search">
+    <select id="sort"><option value="new" data-i="newest"></option><option value="old" data-i="oldest"></option><option value="az" data-i="byname"></option></select>
+    <button class="pri" id="add" data-i="upload" hidden></button>
+  </div>
   <div class="tabs" id="tabs">
-    <button data-t="all" class="on" data-i="t_all"></button><button data-t="article" data-i="t_article"></button><button data-t="image" data-i="t_image"></button><button data-t="pdf">PDF</button>
+    <button data-t="all" data-i="t_all" class="on"></button><button data-t="article" data-i="t_article"></button><button data-t="image" data-i="t_image"></button><button data-t="pdf">PDF</button>
   </div>
   <div class="grid" id="grid"></div>
   <div id="empty" data-i="empty"></div>
-  <div class="info">
-    <section><h3 data-i="compiler"></h3><p data-i="name"></p><p data-i="about"></p></section>
-    <section><h3 data-i="contact"></h3><p data-i="contactText"></p><div class="links" id="links"></div></section>
-  </div>
 </main>
 <footer>All Rights Reserved &copy; 2027</footer>
+
+<dialog id="drawer">
+  <div class="dhead"><span class="ava" id="d-ava"></span><strong id="d-name"></strong><button class="icon" data-close aria-label="Close">✕</button></div>
+  <nav class="menu">
+    <button data-go="all">🏠 <span data-i="home"></span></button>
+    <button data-go="article">📝 <span data-i="t_article"></span></button>
+    <button data-go="image">🖼️ <span data-i="t_image"></span></button>
+    <button data-go="pdf">📕 <span>PDF</span></button>
+    <button id="edit-profile">👤 <span data-i="myProfile"></span></button>
+    <button id="share-site">🔗 <span data-i="shareSite"></span></button>
+    <label><span data-i="themeLabel"></span><select id="theme"><option value="dark" data-i="dark"></option><option value="light" data-i="light"></option><option value="grey" data-i="grey"></option></select></label>
+    <label><span data-i="langLabel"></span><select id="lang"><option value="ps">پښتو</option><option value="fa">دری</option><option value="en">English</option></select></label>
+    <button id="auth">🔐 <span id="auth-text"></span></button>
+  </nav>
+  <div class="about">
+    <small data-i="compiler"></small><p data-i="name"></p>
+    <small data-i="contact"></small><div class="links" id="links"></div>
+  </div>
+</dialog>
+
+<dialog id="profile"><form id="p-form">
+  <h3 data-i="welcome"></h3><p data-i="welcomeText"></p>
+  <span class="ava big" id="p-ava">👤</span>
+  <div><label class="filebtn"><span data-i="photo"></span><input type="file" id="p-photo" accept="image/*"></label></div>
+  <input id="p-name" data-p="fullName" maxlength="50" required>
+  <button class="pri" data-i="enter"></button>
+  <button type="button" data-close id="p-cancel" data-i="close"></button>
+</form></dialog>
 
 <dialog id="login-box"><form id="login-form">
   <h3 data-i="login"></h3>
@@ -99,77 +156,75 @@ html[lang=en] .hero h2,html[lang=en] .body h3{line-height:1.4}
   <h3 data-i="newitem"></h3>
   <select id="type"><option value="article" data-i="o_article"></option><option value="image" data-i="o_image"></option><option value="pdf">PDF</option></select>
   <input id="title" data-p="title" required>
-  <input id="file" type="file" hidden>
-  <textarea id="text" rows="7" data-p="text"></textarea>
+  <input id="file" type="file">
+  <div class="preview" id="preview"></div>
+  <textarea id="text" rows="6" data-p="text"></textarea>
   <button class="pri" id="publish" data-i="publish"></button><button type="button" data-close data-i="close"></button>
 </form></dialog>
 
-<dialog id="view-box">
-  <h3 id="v-title"></h3><img id="v-img" alt=""><p id="v-text"></p>
-  <a id="v-pdf" class="btn pri" target="_blank" rel="noopener" data-i="read"></a>
-  <div class="row acts" id="v-acts"></div>
+<dialog id="view-box"><div id="v-box">
+  <h3 id="v-title" dir="auto"></h3>
+  <div id="v-media"></div>
+  <p id="v-text" dir="auto"></p>
+  <div class="tools" id="v-tools"></div>
+  <div id="v-acts"></div>
   <h3 data-i="comments"></h3>
   <div id="c-list"></div>
   <form id="c-form">
-    <input id="c-name" data-p="yourName" maxlength="50" required>
-    <textarea id="c-body" data-p="yourComment" rows="3" maxlength="1000" required></textarea>
+    <div class="chips" id="chips"></div>
+    <textarea id="c-body" data-p="yourComment" rows="2" maxlength="1000" required></textarea>
     <button class="pri" id="c-send" data-i="send"></button>
   </form>
-  <button data-close data-i="close"></button>
-</dialog>
+  <div class="end"><button data-close data-i="close"></button></div>
+</div></dialog>
 
 <script>
-// ===== دلته خپل معلومات ولیکئ =====
-const SUPABASE_URL = "https://pjidjqvtkrkzlaehyeae.supabase.co";   // لکه https://abcd.supabase.co
-const SUPABASE_KEY = "sb_publishable_gyvQN4LMYUPFhKSVtWtC-w_OQsNSMMY";   // publishable (anon) key — هیڅکله secret key مه لیکئ
-// ===================================
+// ===== ستاسو معلومات =====
+const SUPABASE_URL = "https://pjidjqvtkrkzlaehyeae.supabase.co";
+const SUPABASE_KEY = "sb_publishable_gyvQN4LMYUPFhKSVtWtC-w_OQsNSMMY";   // هیڅکله secret key مه لیکئ
+const EMAIL = "rahmatullahsadat8521@gmail.com";
+const PHONE = "93709096716";
+const TELEGRAM = "rahmatsadat852";
+
+// ===== ژبي =====
+const K = 'site hero free search newest oldest byname t_all t_article t_image empty home myProfile shareSite themeLabel langLabel dark light grey compiler name contact call wa tg mail welcome welcomeText photo fullName enter close login logout signin email pass upload uploading newitem o_article o_image title text publish view read download more confirm loadErr noDelete noLogin noPublish big comments yourComment send react share copied socialErr noComments'.split(' ');
+const L = {
+ ps:'پښتو ډیجیټل کتابتون|انځورونه، لیکنې او PDF کتابونه|ټولو ته وړیا|د سرلیک نوم ولیکئ...|نوي لومړی|زاړه لومړی|د نوم له مخي|ټول|لیکنې|انځورونه|تر اوسه هیڅ نه دي خپاره سوي.|کور پاڼه|زما پروفایل|ویبسایټ شریک کړئ|رنګ|ژبه|تیاره|روښانه|خړ|ترتیب کوونکی|رحمت الله سعادت|زما سره اړیکه|زنګ|واټساپ|ټلګرام|ایمیل|ښه راغلاست!|خپل بشپړ نوم او عکس داخل کړئ.|عکس وټاکئ|بشپړ نوم|ننوزئ|بندول|ادمین ننوتل|د ادمین وتل|ننوتل|ایمیل|پټ نوم|➕ اپلوډ|اپلوډ کېږي...|نوی توکی|لیکنه|انځور|سرلیک|لیکنه یا تشریح|خپور کړئ|کتل|لوستل|ډاونلوډ|نور ولولئ|دا پاک کړو؟|معلومات را نه غلل. انټرنېټ وګورئ.|پاک نه سو: |ایمیل یا پټ نوم سم نه دی.|خپور نه سو: |فایل له 50MB څخه لوی دی.|کمینټونه|خپل کمینټ ولیکئ...|ولېږئ|غبرګون|شریک کړئ|لینک کاپي سو.|دا کار ونه سو. بیا هڅه وکړئ.|لا کوم کمینټ نسته.'.split('|'),
+ fa:'کتابخانه دیجیتال پښتو|تصاویر، نوشته‌ها و کتاب‌های PDF|رایگان برای همه|عنوان را بنویسید...|جدیدترین|قدیمی‌ترین|بر اساس نام|همه|نوشته‌ها|تصاویر|تا هنوز چیزی نشر نشده است.|صفحه اصلی|پروفایل من|اشتراک ویبسایت|رنگ|زبان|تاریک|روشن|خاکستری|ترتیب‌کننده|رحمت‌الله سعادت|تماس با من|تماس|واتساپ|تلگرام|ایمیل|خوش آمدید!|نام کامل و عکس خود را وارد کنید.|انتخاب عکس|نام کامل|داخل شوید|بستن|ورود ادمین|خروج ادمین|ورود|ایمیل|رمز عبور|➕ آپلود|در حال آپلود...|مورد جدید|نوشته|تصویر|عنوان|نوشته یا توضیحات|نشر کنید|دیدن|خواندن|دانلود|ادامه|حذف شود؟|معلومات دریافت نشد. انترنت را بررسی کنید.|حذف نشد: |ایمیل یا رمز عبور درست نیست.|نشر نشد: |فایل بزرگتر از 50MB است.|نظرها|نظر خود را بنویسید...|ارسال|واکنش|اشتراک|لینک کاپی شد.|انجام نشد. دوباره کوشش کنید.|هنوز نظری نیست.'.split('|'),
+ en:'Pashto Digital Library|Images, articles and PDF books|Free for everyone|Search by title...|Newest first|Oldest first|By name|All|Articles|Images|Nothing has been published yet.|Home|My profile|Share website|Color|Language|Dark|White|Grey|Compiled by|Rahmatullah Sadat|Contact me|Call|WhatsApp|Telegram|Email|Welcome!|Enter your full name and photo.|Choose photo|Full name|Enter|Close|Admin login|Admin log out|Sign in|Email|Password|➕ Upload|Uploading...|New item|Article|Image|Title|Text or description|Publish|View|Read|Download|Read more|Delete this?|Could not load. Check your internet.|Could not delete: |Wrong email or password.|Could not publish: |The file is larger than 50MB.|Comments|Write your comment...|Send|React|Share|Link copied.|That did not work. Try again.|No comments yet.'.split('|')
+};
+const SUGGEST = {
+ ps:['ماشاءالله 🌹','ډېر ښه!','الله دې خير درکړي 🤲','مننه ستاسو','ډېر ګټور معلومات 👏'],
+ fa:['ماشاءالله 🌹','بسیار عالی!','خداوند خیرتان دهد 🤲','تشکر از شما','معلومات بسیار مفید 👏'],
+ en:['MashaAllah 🌹','Great work!','May God reward you 🤲','Thank you','Very useful 👏']
+};
+const RX = {like:'👍',love:'❤️',care:'🥰',haha:'😂',wow:'😮',sad:'😢',angry:'😡'};
 
 const $ = id => document.getElementById(id);
-// د اړیکو معلومات (خالي پرېږدئ که نه غواړئ)
-const EMAIL = "rahmatullahsadat8521@gmail.com";
-const PHONE = "93709096716";   // زنګ، واټساپ او ټلګرام
-
-const K = ['site','hero','free','search','newest','oldest','byname','t_all','t_article','t_image','empty','compiler','name','about','contact','contactText','login','logout','signin','email','pass','upload','uploading','newitem','o_article','o_image','title','text','publish','close','view','read','download','confirm','loadErr','noDelete','noLogin','noPublish','big','dark','light','grey','mail','call','wa','tg','comments','yourName','yourComment','send','like','share','copied','socialErr','noComments'];
-const L = {
- ps:['پښتو ډیجیټل کتابتون','انځورونه، لیکنې او PDF کتابونه','ټولو ته وړیا','🔍 د سرلیک نوم ولیکئ...','نوي لومړی','زاړه لومړی','د نوم له مخي','ټول','لیکنې','انځورونه','تر اوسه هیڅ نه دي خپاره سوي.','ترتیب کوونکی','رحمت الله سادات','د دې کتابتون ترتیب او مدیریت','زما سره اړیکه','د پوښتنو او وړاندیزونو لپاره اړیکه ونیسئ.','ادمین ننوتل','وتل','ننوتل','ایمیل','پټ نوم','➕ اپلوډ','اپلوډ کېږي...','نوی توکی','لیکنه','انځور','سرلیک','لیکنه یا تشریح','خپور کړئ','بندول','کتل','لوستل','ډاونلوډ','دا توکی پاک کړو؟','معلومات را نه غلل. انټرنېټ وګورئ.','پاک نه سو: ','ایمیل یا پټ نوم سم نه دی.','خپور نه سو: ','فایل له 50MB څخه لوی دی.','تیاره','روښانه','خړ','ایمیل','زنګ','واټساپ','ټلګرام','کمینټونه','ستاسو نوم','خپل کمینټ ولیکئ...','ولېږئ','لایک','شریک کړئ','لینک کاپي سو.','دا کار ونه سو. بیا هڅه وکړئ.','لا کوم کمینټ نسته.'],
- fa:['کتابخانه دیجیتال پښتو','تصاویر، نوشته‌ها و کتاب‌های PDF','رایگان برای همه','🔍 عنوان را بنویسید...','جدیدترین','قدیمی‌ترین','بر اساس نام','همه','نوشته‌ها','تصاویر','تا هنوز چیزی نشر نشده است.','ترتیب‌کننده','رحمت‌الله سادات','ترتیب و مدیریت این کتابخانه','تماس با من','برای پرسش‌ها و پیشنهادها تماس بگیرید.','ورود ادمین','خروج','ورود','ایمیل','رمز عبور','➕ آپلود','در حال آپلود...','مورد جدید','نوشته','تصویر','عنوان','نوشته یا توضیحات','نشر کنید','بستن','دیدن','خواندن','دانلود','این مورد حذف شود؟','معلومات دریافت نشد. انترنت را بررسی کنید.','حذف نشد: ','ایمیل یا رمز عبور درست نیست.','نشر نشد: ','فایل بزرگتر از 50MB است.','تاریک','روشن','خاکستری','ایمیل','تماس','واتساپ','تلگرام','نظرها','نام شما','نظر خود را بنویسید...','ارسال','پسندیدن','اشتراک','لینک کاپی شد.','انجام نشد. دوباره کوشش کنید.','هنوز نظری نیست.'],
- en:['Pashto Digital Library','Images, articles and PDF books','Free for everyone','🔍 Search by title...','Newest first','Oldest first','By name','All','Articles','Images','Nothing has been published yet.','Compiled by','Rahmatullah Sadat','Compiler and manager of this library','Contact me','Get in touch with questions and suggestions.','Admin login','Log out','Sign in','Email','Password','➕ Upload','Uploading...','New item','Article','Image','Title','Text or description','Publish','Close','View','Read','Download','Delete this item?','Could not load. Check your internet.','Could not delete: ','Wrong email or password.','Could not publish: ','The file is larger than 50MB.','Dark','White','Grey','Email','Call','WhatsApp','Telegram','Comments','Your name','Write your comment...','Send','Like','Share','Link copied.','That did not work. Try again.','No comments yet.']
-};
-let lang = 'ps', theme = 'dark';
-try { lang = localStorage.getItem('lang') || lang; theme = localStorage.getItem('theme') || theme; } catch(e) {}
+const store = (k,v) => { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k,v); } catch(e) {} return null; };
+let lang = store('lang') || 'ps', theme = store('theme') || 'dark';
 if (!L[lang]) lang = 'ps';
 const T = k => L[lang][K.indexOf(k)];
-const save = (k,v) => { try { localStorage.setItem(k,v); } catch(e) {} };
-function setTheme(v) { theme = v; document.documentElement.className = v === 'dark' ? '' : v; $('theme').value = v; save('theme',v); }
-function setLang(v) {
-  lang = v; save('lang',v);
-  document.documentElement.lang = v; document.documentElement.dir = v === 'en' ? 'ltr' : 'rtl';
-  $('lang').value = v; document.title = T('site');
-  document.querySelectorAll('[data-i]').forEach(e => e.textContent = T(e.dataset.i));
-  document.querySelectorAll('[data-p]').forEach(e => e.placeholder = T(e.dataset.p));
-  $('auth').textContent = T(token ? 'logout' : 'login');
-  const links = [
-    ['tel:+' + PHONE, T('call'), '#2563eb', '<path d="M5 3h4l2 5-2.5 1.5a12 12 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2z"/>'],
-    ['https://wa.me/' + PHONE, T('wa'), '#1faa53', '<path d="M3 21l1.7-5A9 9 0 1 1 8 19.3z"/><path d="M9 8c0 4 3 7 7 7l1-2-2.5-1-1 1c-1.5-.6-2.5-1.6-3-3l1-1-1-2.5z"/>'],
-    ['https://t.me/rahmatsadat852', T('tg'), '#229ed9', '<path d="M21 4L3 11l6 2 2 6 3-4 5 4zM9 13l12-9"/>'],
-    ['mailto:' + EMAIL, T('mail'), '#c2410c', '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/>']
-  ];
-  $('links').replaceChildren(...links.map(([h,t,c,icon]) => {
-    const a = el('a','social'), i = el('span');
-    a.href = h; if (h.startsWith('https')) { a.target = '_blank'; a.rel = 'noopener'; }
-    i.style.background = c;
-    i.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">' + icon + '</svg>';
-    a.append(i, el('small','',t));
-    return a;
-  }));
-  render();
+let items = [], stats = {}, filter = 'all', token = null, current = null, profile = null, loadFailed = false;
+try { token = sessionStorage.getItem('token'); } catch(e) {}
+try { profile = JSON.parse(store('profile')); } catch(e) {}
+let visitor = store('visitor');
+if (!visitor) {
+  visitor = '10000000-1000-4000-8000-100000000000'.replace(/[018]/g, c => (c ^ crypto.getRandomValues(new Uint8Array(1))[0] & 15 >> c / 4).toString(16));
+  store('visitor', visitor);
 }
 
-const ready = SUPABASE_URL && SUPABASE_KEY;
-const icons = {article:'📝', image:'🖼️', pdf:'📄'};
-let items = [], filter = 'all', token = null;
-try { token = sessionStorage.getItem('token'); } catch(e) {}
-
+function el(tag, cls, text) {
+  const e = document.createElement(tag);
+  if (cls) e.className = cls;
+  if (text !== undefined) e.textContent = text;
+  return e;
+}
+function svg(path) {
+  const s = document.createElementNS('http://www.w3.org/2000/svg','svg');
+  s.setAttribute('viewBox','0 0 24 24'); s.innerHTML = path;
+  return s;
+}
 async function api(path, opts = {}) {
   const headers = {apikey: SUPABASE_KEY, ...opts.headers};
   if (token) headers.Authorization = 'Bearer ' + token;
@@ -181,108 +236,173 @@ async function api(path, opts = {}) {
   const t = await r.text();
   return t ? JSON.parse(t) : null;
 }
-function setToken(t) {
-  token = t;
-  try { t ? sessionStorage.setItem('token', t) : sessionStorage.removeItem('token'); } catch(e) {}
-  $('add').hidden = !t;
-  $('auth').textContent = T(t ? 'logout' : 'login');
-  render();
-}
+const post = (path, data) => api(path, {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify(data)});
 const fileUrl = p => SUPABASE_URL + '/storage/v1/object/public/files/' + p;
 
-function el(tag, cls, text) {
-  const e = document.createElement(tag);
-  if (cls) e.className = cls;
-  if (text) e.textContent = text;
-  return e;
+// ===== PDF preview =====
+let pdfReady;
+function pdfLib() {
+  return pdfReady || (pdfReady = new Promise((ok, no) => {
+    const base = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/';
+    const s = el('script'); s.src = base + 'pdf.min.js';
+    s.onload = () => { pdfjsLib.GlobalWorkerOptions.workerSrc = base + 'pdf.worker.min.js'; ok(pdfjsLib); };
+    s.onerror = () => { pdfReady = null; s.remove(); no(new Error('pdf.js')); };
+    document.head.append(s);
+  }));
 }
+async function pdfPage(src) {
+  const lib = await pdfLib();
+  const doc = await lib.getDocument({...src, isEvalSupported:false}).promise;
+  const page = await doc.getPage(1);
+  const vp = page.getViewport({scale: 640 / page.getViewport({scale:1}).width});
+  const c = el('canvas'); c.width = vp.width; c.height = vp.height;
+  await page.render({canvasContext: c.getContext('2d'), viewport: vp}).promise;
+  doc.destroy();
+  return c;
+}
+const pdfCache = {};
+// لومړی خوندي سوی کوچنی انځور ښیي؛ که نه وي، له PDF څخه ئې جوړوي
+function pdfThumb(path, cls) {
+  const img = el('img', cls); img.alt = 'PDF'; img.loading = 'lazy';
+  img.onerror = async () => {
+    const box = el('div', cls, 'PDF'); img.replaceWith(box);
+    try {
+      const c = await (pdfCache[path] || (pdfCache[path] = pdfPage({url: fileUrl(path)})));
+      const copy = el('canvas', cls); copy.width = c.width; copy.height = c.height; copy.getContext('2d').drawImage(c,0,0);
+      copy.onclick = box.onclick; box.replaceWith(copy);
+    } catch(e) { delete pdfCache[path]; }
+  };
+  img.src = fileUrl(path + '.jpg');
+  return img;
+}
+
+// ===== کارتونه =====
 function render() {
-  const q = $('search').value.trim().toLowerCase();
+  const q = $('search').value.trim().toLowerCase(), sort = $('sort').value;
   const list = items.filter(i => (filter === 'all' || i.type === filter) && i.title.toLowerCase().includes(q));
-  const sort = $('sort').value;
   list.sort((a,b) => sort === 'az' ? a.title.localeCompare(b.title, lang) : (sort === 'old' ? 1 : -1) * (new Date(a.created_at) - new Date(b.created_at)));
   $('grid').replaceChildren(...list.map(card));
   $('empty').hidden = list.length > 0;
+  $('empty').textContent = T(loadFailed ? 'loadErr' : 'empty');
+}
+function downloadLink(i) {
+  const a = el('a','btn','⬇ ' + T('download'));
+  a.href = fileUrl(i.file_path) + '?download=' + encodeURIComponent(i.title + '.' + i.file_path.split('.').pop());
+  return a;
 }
 function card(i) {
-  const c = el('div','card'), b = el('div','body'), row = el('div','row');
-  if (i.type === 'image') { const img = el('img','thumb'); img.src = fileUrl(i.file_path); img.loading = 'lazy'; c.append(img); }
-  else c.append(el('div','thumb',icons[i.type]));
-  b.append(el('small','',new Date(i.created_at).toLocaleDateString(lang === 'en' ? 'en-GB' : 'fa-AF')), el('h3','',i.title), el('p','clip',i.body));
-  const view = el('button','', T(i.type === 'pdf' ? 'read' : 'view'));
-  view.onclick = () => openItem(i);
-  row.append(view);
-  if (i.file_path) {
-    const a = el('a','btn ok',T('download'));
-    a.href = fileUrl(i.file_path) + '?download=' + encodeURIComponent(i.title + '.' + i.file_path.split('.').pop());
-    row.append(a);
+  const c = el('article', 'card' + (i.type === 'article' ? ' text' : '')), b = el('div','body');
+  const open = () => openItem(i);
+  if (i.type === 'image') { const m = el('img','thumb'); m.src = fileUrl(i.file_path); m.alt = i.title; m.loading = 'lazy'; m.onclick = open; c.append(m); }
+  if (i.type === 'pdf') {
+    const holder = el('div'); holder.onclick = open; holder.append(pdfThumb(i.file_path, 'thumb')); c.append(holder);
   }
-  if (token) { const d = el('button','del','🗑'); d.onclick = () => remove(i); row.append(d); }
-  const acts = el('div','row acts'); drawActions(acts, i);
-  b.append(row, acts); c.append(b);
+  const meta = el('div','meta');
+  meta.append(el('span','',new Date(i.created_at).toLocaleDateString(lang === 'en' ? 'en-GB' : 'fa-AF')), el('span','',i.type === 'pdf' ? 'PDF' : ''));
+  const h = el('h3','',i.title); h.onclick = open; h.dir = 'auto';
+  b.append(meta, h);
+  if (i.body) { const p = el('p','clip',i.body); p.dir = 'auto'; b.append(p); }
+  const tools = el('div','tools');
+  const view = el('button','',T(i.type === 'article' ? 'more' : i.type === 'pdf' ? 'read' : 'view')); view.onclick = open;
+  tools.append(view);
+  if (i.file_path) tools.append(downloadLink(i));
+  if (token) { const d = el('button','del','🗑'); d.onclick = () => remove(i); tools.append(d); }
+  b.append(tools);
+  const acts = el('div'); drawActions(acts, i);
+  c.append(b, acts);
   return c;
+}
+
+// ===== reactions، کمینټ، شریکول =====
+function drawActions(box, i) {
+  const s = stats[i.id] || {reactions:{}, comments:0, mine:null};
+  box.className = 'acts'; box.dataset.id = i.id;
+  const chips = Object.keys(RX).filter(k => s.reactions[k]).map(k => {
+    const b = el('button','pill' + (s.mine === k ? ' mine' : ''), RX[k] + ' ' + s.reactions[k]);
+    b.onclick = () => react(i, s.mine === k ? null : k);
+    return b;
+  });
+  const add = el('button','pill', '🙂+'); add.title = T('react');
+  add.onclick = e => {
+    e.stopPropagation();
+    const open = box.querySelector('.picker');
+    closePickers();
+    if (open) return;
+    const p = el('div','picker');
+    Object.entries(RX).forEach(([k,emoji]) => {
+      const b = el('button','',emoji); b.title = k;
+      b.onclick = () => react(i, s.mine === k ? null : k);
+      p.append(b);
+    });
+    box.append(p);
+  };
+  const com = el('button','pill'); com.title = T('comments');
+  com.append(svg('<path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/>'), String(s.comments));
+  com.onclick = () => openItem(i);
+  const share = el('button','pill share'); share.title = T('share');
+  share.append(svg('<path d="M14 5l7 6.5-7 6.5v-4C8 14 5 16 3 19c.5-6 4-10 11-10.5z"/>'));
+  share.onclick = () => share_(i.title, pageUrl() + '?post=' + i.id);
+  box.replaceChildren(...chips, add, com, share);
+}
+const closePickers = () => document.querySelectorAll('.picker').forEach(p => p.remove());
+document.addEventListener('click', closePickers);
+const redrawActions = () => document.querySelectorAll('.acts').forEach(box => {
+  const i = items.find(x => String(x.id) === box.dataset.id); if (i) drawActions(box, i);
+});
+async function loadStats() {
+  try {
+    const rows = await post('/rest/v1/rpc/item_stats', {p_visitor: visitor});
+    stats = Object.fromEntries(rows.map(r => [r.item_id, r]));
+    redrawActions();
+  } catch(e) {}
+}
+async function react(i, kind) {
+  closePickers();
+  try { await post('/rest/v1/rpc/set_reaction', {p_item: i.id, p_visitor: visitor, p_reaction: kind}); await loadStats(); }
+  catch(e) { alert(T('socialErr')); }
+}
+const pageUrl = () => location.origin + location.pathname;
+async function share_(title, url) {
+  if (navigator.share) return void navigator.share({title, url}).catch(() => {});
+  try { await navigator.clipboard.writeText(url); alert(T('copied')); } catch(e) { prompt(T('share'), url); }
 }
 function openItem(i) {
   current = i;
   $('v-title').textContent = i.title;
   $('v-text').textContent = i.body || '';
-  $('v-img').hidden = i.type !== 'image';
-  if (i.type === 'image') $('v-img').src = fileUrl(i.file_path);
-  $('v-pdf').hidden = i.type !== 'pdf';
-  if (i.type === 'pdf') $('v-pdf').href = fileUrl(i.file_path);
+  $('v-media').replaceChildren();
+  $('v-tools').replaceChildren();
+  if (i.type === 'image') { const m = el('img'); m.src = fileUrl(i.file_path); m.alt = i.title; $('v-media').append(m); }
+  if (i.type === 'pdf') {
+    $('v-media').append(pdfThumb(i.file_path, ''));
+    const a = el('a','btn pri',T('read')); a.href = fileUrl(i.file_path); a.target = '_blank'; a.rel = 'noopener';
+    $('v-tools').append(a);
+  }
+  if (i.file_path) $('v-tools').append(downloadLink(i));
+  drawActions($('v-acts'), i);
   $('c-list').replaceChildren();
   $('c-body').value = '';
-  drawActions($('v-acts'), i);
+  $('chips').replaceChildren(...SUGGEST[lang].map(text => {
+    const b = el('button','',text); b.type = 'button';
+    b.onclick = () => { $('c-body').value = text; $('c-body').focus(); };
+    return b;
+  }));
+  if (!$('view-box').open) $('view-box').showModal();
+  $('view-box').scrollTop = 0;
   loadComments();
-  $('view-box').showModal();
-}
-// ===== لایک، کمینټ او شریکول =====
-let stats = {}, current = null, visitor = null;
-try { visitor = localStorage.getItem('visitor'); } catch(e) {}
-if (!visitor) {
-  visitor = '10000000-1000-4000-8000-100000000000'.replace(/[018]/g, c => (c ^ crypto.getRandomValues(new Uint8Array(1))[0] & 15 >> c / 4).toString(16));
-  save('visitor', visitor);
-}
-const post = (path, data) => api(path, {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify(data)});
-async function loadStats() {
-  try {
-    const rows = await post('/rest/v1/rpc/post_stats', {p_visitor: visitor});
-    stats = Object.fromEntries(rows.map(r => [r.item_id, r]));
-  } catch(e) {}
-  render();
-  if (current) drawActions($('v-acts'), current);
-}
-function drawActions(box, i) {
-  const s = stats[i.id] || {likes:0, comments:0, mine:false};
-  const like = el('button', s.mine ? 'liked' : '', (s.mine ? '❤️ ' : '🤍 ') + s.likes);
-  like.type = 'button'; like.title = T('like');
-  like.onclick = async () => {
-    like.disabled = true;
-    try { await post('/rest/v1/rpc/toggle_like', {p_item: i.id, p_visitor: visitor}); await loadStats(); }
-    catch(e) { alert(T('socialErr')); like.disabled = false; }
-  };
-  const com = el('button','', '💬 ' + s.comments);
-  com.title = T('comments'); com.onclick = () => openItem(i);
-  const share = el('button','', '↗️ ' + T('share'));
-  share.onclick = () => sharePost(i);
-  box.replaceChildren(like, com, share);
-}
-async function sharePost(i) {
-  const url = location.origin + location.pathname + '?post=' + i.id;
-  if (navigator.share) return void navigator.share({title: i.title, url}).catch(() => {});
-  try { await navigator.clipboard.writeText(url); alert(T('copied')); } catch(e) { prompt(T('share'), url); }
 }
 async function loadComments() {
   const id = current.id;
-  let rows = [];
+  let rows;
   try { rows = await api('/rest/v1/comments?item_id=eq.' + id + '&order=created_at.asc'); }
-  catch(e) { return $('c-list').replaceChildren(el('p','clip',T('socialErr'))); }
+  catch(e) { return $('c-list').replaceChildren(el('p','meta',T('socialErr'))); }
   if (current.id !== id) return;
   $('c-list').replaceChildren(...(rows.length ? rows.map(c => {
-    const d = el('div','comment');
-    d.append(el('strong','',c.name), el('p','',c.body));
+    const d = el('div','comment'), bubble = el('div','bubble');
+    bubble.dir = 'auto'; bubble.append(el('strong','',c.name), c.body);
+    d.append(el('span','ava',[...c.name][0]), bubble);
     if (token) {
-      const x = el('button','del','🗑');
+      const x = el('button','icon del','🗑');
       x.onclick = async () => {
         if (!confirm(T('confirm'))) return;
         try { await api('/rest/v1/comments?id=eq.' + c.id, {method:'DELETE'}); } catch(e) { alert(T('noDelete') + e.message); }
@@ -291,49 +411,103 @@ async function loadComments() {
       d.append(x);
     }
     return d;
-  }) : [el('p','clip',T('noComments'))]));
+  }) : [el('p','meta',T('noComments'))]));
 }
 $('c-form').onsubmit = async e => {
   e.preventDefault();
-  const name = $('c-name').value.trim(), body = $('c-body').value.trim();
-  if (!name || !body) return;
+  const body = $('c-body').value.trim();
+  if (!body) return;
+  if (!profile) return openProfile();
   $('c-send').disabled = true;
-  try { await post('/rest/v1/comments', {item_id: current.id, name, body}); $('c-body').value = ''; loadComments(); loadStats(); }
+  try { await post('/rest/v1/comments', {item_id: current.id, name: profile.name, body}); $('c-body').value = ''; loadComments(); loadStats(); }
   catch(err) { alert(T('socialErr')); }
   $('c-send').disabled = false;
 };
-let shared = new URLSearchParams(location.search).get('post');
 
-async function load() {
-  if (!ready) return render();
-  try { items = await api('/rest/v1/items?select=*&order=created_at.desc'); render(); await loadStats();
-    const found = items.find(i => String(i.id) === shared); shared = null;
-    if (found) openItem(found);
-  }
-  catch(e) { $('empty').textContent = T('loadErr'); }
+// ===== پروفایل (یوازې په همدې تليفون کي خوندي کېږي) =====
+let photo = '';
+function paintAva(node, name, pic) {
+  node.style.backgroundImage = pic ? 'url("' + pic + '")' : '';
+  node.textContent = pic ? '' : (name ? [...name][0] : '👤');
+}
+function paintProfile() {
+  const name = profile ? profile.name : '', pic = profile ? profile.photo : '';
+  $('me').hidden = !profile;
+  paintAva($('me-ava'), name, pic); paintAva($('d-ava'), name, pic);
+  $('me-name').textContent = name; $('d-name').textContent = name;
+}
+function openProfile() {
+  photo = profile ? profile.photo : '';
+  $('p-name').value = profile ? profile.name : '';
+  paintAva($('p-ava'), '', photo);
+  $('p-cancel').hidden = !profile;
+  $('profile').showModal();
+}
+$('profile').addEventListener('cancel', e => { if (!profile) e.preventDefault(); });
+$('profile').addEventListener('close', () => { if (!profile) openProfile(); });
+$('p-photo').onchange = () => {
+  const f = $('p-photo').files[0]; if (!f) return;
+  const url = URL.createObjectURL(f), img = new Image();
+  img.onload = () => {
+    const c = el('canvas'); c.width = c.height = 160;
+    const m = Math.min(img.width, img.height);
+    c.getContext('2d').drawImage(img, (img.width-m)/2, (img.height-m)/2, m, m, 0, 0, 160, 160);
+    photo = c.toDataURL('image/jpeg', .8); paintAva($('p-ava'), '', photo);
+    URL.revokeObjectURL(url);
+  };
+  img.src = url;
+};
+$('p-form').onsubmit = e => {
+  e.preventDefault();
+  const name = $('p-name').value.trim(); if (!name) return;
+  profile = {name, photo}; store('profile', JSON.stringify(profile));
+  paintProfile(); $('profile').close();
+};
+$('me').onclick = openProfile;
+
+// ===== ادمین =====
+function setToken(t) {
+  token = t;
+  try { t ? sessionStorage.setItem('token', t) : sessionStorage.removeItem('token'); } catch(e) {}
+  $('add').hidden = !t;
+  $('auth-text').textContent = T(t ? 'logout' : 'login');
+  render();
 }
 async function remove(i) {
   if (!confirm(T('confirm'))) return;
   try {
     await api('/rest/v1/items?id=eq.' + i.id, {method:'DELETE'});
-    if (i.file_path) await api('/storage/v1/object/files/' + i.file_path, {method:'DELETE'});
+    if (i.file_path) {
+      await api('/storage/v1/object/files/' + i.file_path, {method:'DELETE'});
+      if (i.type === 'pdf') await api('/storage/v1/object/files/' + i.file_path + '.jpg', {method:'DELETE'}).catch(() => {});
+    }
   } catch(e) { alert(T('noDelete') + e.message); }
   load();
 }
-
-$('auth').onclick = () => {
-  if (token) return setToken(null);
-  if (!ready) return alert('لومړی په کوډ کي SUPABASE_URL او SUPABASE_KEY ولیکئ.');
-  $('login-box').showModal();
-};
 $('login-form').onsubmit = async e => {
   e.preventDefault();
   try {
-    const d = await api('/auth/v1/token?grant_type=password', {method:'POST', headers:{'Content-Type':'application/json'},
-      body: JSON.stringify({email: $('email').value, password: $('pass').value})});
+    const d = await post('/auth/v1/token?grant_type=password', {email: $('email').value, password: $('pass').value});
     setToken(d.access_token); $('pass').value = ''; $('login-box').close();
   } catch(err) { alert(T('noLogin')); }
 };
+let thumbBlob = null, pick = 0;
+async function showPreview() {
+  const f = $('file').files[0], box = $('preview'), my = ++pick;
+  thumbBlob = null;
+  if (box.firstChild && box.firstChild.src) URL.revokeObjectURL(box.firstChild.src);
+  box.replaceChildren();
+  if (!f) return;
+  const info = el('p','',f.name + ' — ' + (f.size/1048576).toFixed(1) + ' MB');
+  if ($('type').value === 'image') { const m = el('img'); m.src = URL.createObjectURL(f); box.append(m, info); return; }
+  box.append(info);
+  try {
+    const c = await pdfPage({data: await f.arrayBuffer()});
+    const blob = await new Promise(r => c.toBlob(r, 'image/jpeg', .8));
+    if (my !== pick) return;
+    thumbBlob = blob; box.prepend(c);
+  } catch(e) {}
+}
 function typeChanged() {
   const t = $('type').value;
   $('file').hidden = t === 'article';
@@ -341,8 +515,10 @@ function typeChanged() {
   $('file').accept = t === 'image' ? 'image/*' : 'application/pdf';
   $('file').value = '';
   $('text').required = t === 'article';
+  showPreview();
 }
 $('type').onchange = typeChanged;
+$('file').onchange = showPreview;
 $('add').onclick = () => { $('add-form').reset(); typeChanged(); $('add-box').showModal(); };
 $('add-form').onsubmit = async e => {
   e.preventDefault();
@@ -356,25 +532,68 @@ $('add-form').onsubmit = async e => {
       const name = Date.now() + '-' + Math.random().toString(36).slice(2,8) + '.' + ext;
       await api('/storage/v1/object/files/' + name, {method:'POST', headers:{'Content-Type': f.type}, body: f});
       path = name;
+      if (type === 'pdf' && thumbBlob) await api('/storage/v1/object/files/' + name + '.jpg', {method:'POST', headers:{'Content-Type':'image/jpeg'}, body: thumbBlob}).catch(() => {});
     }
-    await api('/rest/v1/items', {method:'POST', headers:{'Content-Type':'application/json'},
-      body: JSON.stringify({type, title: $('title').value, body: $('text').value, file_path: path})});
+    await post('/rest/v1/items', {type, title: $('title').value, body: $('text').value, file_path: path});
     $('add-box').close(); load();
   } catch(err) { alert(T('noPublish') + err.message); }
   $('publish').disabled = false; $('publish').textContent = T('publish');
 };
-document.querySelectorAll('[data-close]').forEach(b => b.onclick = () => b.closest('dialog').close());
-$('tabs').onclick = e => {
-  if (!e.target.dataset.t) return;
-  filter = e.target.dataset.t;
-  [...$('tabs').children].forEach(b => b.classList.toggle('on', b === e.target));
+
+// ===== مینو، ژبه، رنګ =====
+function setTheme(v) { theme = v; document.documentElement.className = v === 'dark' ? '' : v; $('theme').value = v; store('theme', v); }
+function setLang(v) {
+  lang = v; store('lang', v);
+  document.documentElement.lang = v; document.documentElement.dir = v === 'en' ? 'ltr' : 'rtl';
+  $('lang').value = v; document.title = T('site');
+  document.querySelectorAll('[data-i]').forEach(e => e.textContent = T(e.dataset.i));
+  document.querySelectorAll('[data-p]').forEach(e => e.placeholder = T(e.dataset.p));
+  $('auth-text').textContent = T(token ? 'logout' : 'login');
+  const links = [
+    ['tel:+' + PHONE, T('call'), '#2563eb', '<path d="M5 3h4l2 5-2.5 1.5a12 12 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2z"/>'],
+    ['https://wa.me/' + PHONE, T('wa'), '#1faa53', '<path d="M3 21l1.7-5A9 9 0 1 1 8 19.3z"/><path d="M9 8c0 4 3 7 7 7l1-2-2.5-1-1 1c-1.5-.6-2.5-1.6-3-3l1-1-1-2.5z"/>'],
+    ['https://t.me/' + TELEGRAM, T('tg'), '#229ed9', '<path d="M21 4L3 11l6 2 2 6 3-4 5 4zM9 13l12-9"/>'],
+    ['mailto:' + EMAIL, T('mail'), '#c2410c', '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/>']
+  ];
+  $('links').replaceChildren(...links.map(([h,t,c,icon]) => {
+    const a = el('a','social'), i = el('span');
+    a.href = h; if (h.startsWith('https')) { a.target = '_blank'; a.rel = 'noopener'; }
+    i.style.background = c; i.append(svg(icon));
+    a.append(i, t);
+    return a;
+  }));
   render();
-};
-$('search').oninput = render;
+}
+function setFilter(t) {
+  filter = t;
+  [...$('tabs').children].forEach(b => b.classList.toggle('on', b.dataset.t === t));
+  render();
+}
+$('tabs').onclick = e => { if (e.target.dataset.t) setFilter(e.target.dataset.t); };
+$('menu-btn').onclick = () => $('drawer').showModal();
+$('drawer').onclick = e => { if (e.target === $('drawer')) $('drawer').close(); };
+document.querySelectorAll('[data-go]').forEach(b => b.onclick = () => { setFilter(b.dataset.go); $('drawer').close(); scrollTo({top:0, behavior:'smooth'}); });
+$('edit-profile').onclick = () => { $('drawer').close(); openProfile(); };
+$('share-site').onclick = () => { $('drawer').close(); share_(T('site'), pageUrl()); };
+$('auth').onclick = () => { $('drawer').close(); token ? setToken(null) : $('login-box').showModal(); };
+document.querySelectorAll('[data-close]').forEach(b => b.onclick = () => b.closest('dialog').close());
 $('theme').onchange = () => setTheme($('theme').value);
 $('lang').onchange = () => setLang($('lang').value);
+$('search').oninput = render;
 $('sort').onchange = render;
-setTheme(theme); setToken(token); setLang(lang); load();
+
+let shared = new URLSearchParams(location.search).get('post');
+async function load() {
+  try { items = await api('/rest/v1/items?select=*&order=created_at.desc'); loadFailed = false; }
+  catch(e) { loadFailed = true; }
+  render();
+  await loadStats();
+  const found = items.find(i => String(i.id) === shared); shared = null;
+  if (found) { openItem(found); if (!profile) { $('profile').close(); openProfile(); } }
+}
+setTheme(theme); setToken(token); setLang(lang); paintProfile();
+if (!profile) openProfile();
+load();
 </script>
 </body>
 </html>
