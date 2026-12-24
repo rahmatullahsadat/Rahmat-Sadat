@@ -1,599 +1,2321 @@
 <!DOCTYPE html>
-<html lang="ps" dir="rtl">
+<html lang="en" dir="ltr" data-theme="light">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>پښتو ډیجیټل کتابتون</title>
-<link href="https://fonts.googleapis.com/css2?family=Scheherazade+New:wght@400;700&family=Noto+Naskh+Arabic:wght@400;700&family=Noto+Nastaliq+Urdu:wght@400;700&family=Tinos:wght@400;700&display=swap" rel="stylesheet">
-<style>
-/* پښتو فونټ: BahijBadr.ttf په GitHub کي د index.html تر څنګ کښېږدئ */
-@font-face{font-family:'BahijBadrWeb';src:local('Bahij Badr'),url('BahijBadr.ttf') format('truetype');font-display:swap}
-:root{--bg:#0b1220;--card:#131d30;--line:#26344e;--txt:#eef1f7;--muted:#96a2b8;--gold:#d9ad55;--soft:#1c2941;--head:#0f1829f2;
---font:'BahijBadrWeb','Scheherazade New','Noto Naskh Arabic',serif;--lh:1.9;--r:10px}
-.light{--bg:#f3f4f7;--card:#fff;--line:#dde1e8;--txt:#18233a;--muted:#616c80;--gold:#8f6510;--soft:#eef0f5;--head:#fffffff2}
-.grey{--bg:#2a2d31;--card:#35393f;--line:#4b5058;--txt:#f0f0f0;--muted:#b9bdc4;--gold:#e3bb6a;--soft:#42474e;--head:#303338f2}
-html[lang=fa]{--font:'Noto Nastaliq Urdu',serif;--lh:2.4}
-html[lang=en]{--font:'Times New Roman','Tinos',serif;--lh:1.55}
-*{box-sizing:border-box;margin:0;padding:0}
-body{background:var(--bg);color:var(--txt);font-family:var(--font);font-size:16px;line-height:var(--lh);min-height:100vh;display:flex;flex-direction:column}
-button,input,select,textarea,.btn{font:inherit;color:inherit}
-button,.btn{cursor:pointer;border:1px solid var(--line);background:var(--soft);border-radius:var(--r);padding:4px 16px;text-decoration:none;text-align:center}
-button:disabled{opacity:.6}
-.pri{background:var(--gold);border-color:var(--gold);color:#14100a;font-weight:700}
-.light .pri{color:#fff}
-input,select,textarea{width:100%;padding:8px 14px;border-radius:var(--r);border:1px solid var(--line);background:var(--card);outline:0}
-input:focus,textarea:focus,select:focus{border-color:var(--gold)}
-svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
-header{position:sticky;top:0;z-index:5;background:var(--head);border-bottom:1px solid var(--line)}
-.wrap{max-width:1160px;margin:auto;width:100%;padding-inline:16px}
-header .wrap{display:flex;align-items:center;gap:12px;min-height:60px}
-.icon{background:none;border:0;padding:8px;display:flex}
-h1{font-size:18px;flex:1;color:var(--gold);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-#me{display:flex;align-items:center;gap:8px;background:none;border:0;padding:4px 0;max-width:45%}
-#me span:last-child{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:14px}
-.ava{width:36px;height:36px;border-radius:50%;background:var(--gold);color:#14100a;display:flex;align-items:center;justify-content:center;flex:none;background-size:cover;background-position:center;font-weight:700;line-height:1}
-.ava.big{width:96px;height:96px;font-size:36px;margin:auto}
-main{flex:1;padding-block:20px 40px}
-.hero{padding:6px 0 16px}.hero h2{font-size:clamp(22px,4vw,34px)}.hero p{color:var(--muted)}
-.bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.bar input{flex:1 1 220px;width:auto}.bar select{width:auto}
-.tabs{display:flex;gap:4px;margin:14px 0;overflow-x:auto;border-bottom:1px solid var(--line)}
-.tabs button{background:none;border:0;border-bottom:3px solid transparent;border-radius:0;white-space:nowrap;color:var(--muted)}
-.tabs .on{border-color:var(--gold);color:var(--txt);font-weight:700}
-.grid{display:grid;gap:18px;grid-template-columns:repeat(auto-fill,minmax(min(100%,310px),1fr));align-items:start}
-.card{background:var(--card);border:1px solid var(--line);border-radius:12px;min-width:0}
-.thumb{display:block;width:100%;height:230px;object-fit:cover;object-position:top;border-radius:11px 11px 0 0;background:var(--soft);cursor:pointer}
-div.thumb{display:flex;align-items:center;justify-content:center;color:var(--muted);font:700 28px sans-serif;overflow:hidden}
-canvas.thumb{object-fit:cover}
-.body{padding:12px 16px}
-.meta{color:var(--muted);font-size:12px;display:flex;justify-content:space-between}
-.body h3{font-size:18px;overflow-wrap:anywhere;cursor:pointer}
-.clip{color:var(--muted);white-space:pre-line;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
-.text .clip{-webkit-line-clamp:7;color:var(--txt)}
-.tools{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}.tools>*{font-size:14px}
-.del{color:#f0647a}
-.acts{position:relative;display:flex;flex-wrap:wrap;gap:6px;padding:8px 12px;border-top:1px solid var(--line);align-items:center;font-family:system-ui,sans-serif}
-.pill{display:inline-flex;align-items:center;gap:4px;height:30px;padding:0 10px;border-radius:15px;font-size:13px;line-height:1}
-.pill.mine{border-color:var(--gold);background:color-mix(in srgb,var(--gold) 22%,transparent)}
-.acts .share{margin-inline-start:auto}
-html[dir=rtl] .share svg{transform:scaleX(-1)}
-.picker{position:absolute;bottom:100%;inset-inline-start:8px;display:flex;gap:2px;background:var(--card);border:1px solid var(--line);border-radius:24px;padding:4px;box-shadow:0 8px 24px #0006;z-index:3;animation:pop .15s ease}
-.picker button{border:0;background:none;padding:0;width:36px;height:36px;font-size:23px;line-height:1;transition:transform .15s}
-.picker button:hover{transform:scale(1.3)}
-@keyframes pop{from{opacity:0;transform:translateY(6px)}}
-#empty{text-align:center;color:var(--muted);padding:40px 12px;border:1px dashed var(--line);border-radius:12px}
-html[lang=ps] body{font-size:19px}html[lang=ps] .body h3{font-size:22px}
-footer{direction:ltr;text-align:center;padding:16px;border-top:1px solid var(--line);color:var(--muted);font:15px 'Times New Roman',Tinos,serif}
-dialog{margin:auto;width:min(94vw,620px);max-height:92vh;border:1px solid var(--line);border-radius:14px;background:var(--card);color:var(--txt);padding:18px}
-dialog::backdrop{background:#000a}
-dialog form{display:flex;flex-direction:column;gap:10px}
-dialog h3{color:var(--gold)}
-#drawer{margin:0;margin-inline-end:auto;inset-inline-start:0;inset-inline-end:auto;width:min(82vw,310px);height:100%;max-height:100%;border-radius:0;padding:0}
-html[dir=rtl] #drawer{left:auto;right:0}
-html[dir=ltr] #drawer{left:0;right:auto}
-#drawer[open]{display:flex;flex-direction:column;animation:fade .2s}
-@keyframes fade{from{opacity:0}}
-.dhead{display:flex;align-items:center;gap:10px;padding:14px;border-bottom:1px solid var(--line)}.dhead strong{flex:1;overflow-wrap:anywhere}
-.menu{display:flex;flex-direction:column;padding:8px}
-.menu>button{display:flex;align-items:center;gap:12px;border:0;background:none;text-align:start;padding:6px 10px}
-.menu>button:hover{background:var(--soft)}
-.menu label{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:6px 10px}.menu select{width:auto;padding:2px 10px}
-.about{margin-top:auto;border-top:1px solid var(--line);padding:12px 16px;text-align:center}.about small{color:var(--muted)}
-.links{display:flex;justify-content:space-around;margin-top:8px}
-.social{display:flex;flex-direction:column;align-items:center;gap:2px;text-decoration:none;color:inherit;font-size:12px}
-.social span{width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff}
-#profile{text-align:center}#profile input[type=file]{display:none}
-.filebtn{display:inline-block;border:1px solid var(--line);border-radius:var(--r);padding:4px 16px;cursor:pointer;background:var(--soft)}
-.preview img,.preview canvas,#v-media img,#v-media canvas{display:block;max-width:100%;max-height:60vh;margin:auto;border-radius:var(--r)}
-.preview img,.preview canvas{max-height:260px}
-.preview p{text-align:center;color:var(--muted);font-size:13px;overflow-wrap:anywhere}
-#v-text{white-space:pre-wrap;overflow-wrap:anywhere;margin:10px 0}
-#v-box>*{margin-bottom:10px}#v-box .acts{border-bottom:1px solid var(--line);padding-inline:0}
-.comment{display:flex;gap:8px;margin-bottom:8px;align-items:flex-start}
-.bubble{background:var(--soft);border-radius:14px;padding:4px 12px;min-width:0;overflow-wrap:anywhere;white-space:pre-wrap}.bubble strong{display:block;font-size:13px;color:var(--gold)}
-.chips{display:flex;gap:6px;overflow-x:auto;padding-bottom:2px}.chips button{white-space:nowrap;border-radius:15px;font-size:14px;padding:0 12px}
-.end{display:flex;justify-content:flex-end}
-[hidden]{display:none!important}
-</style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Academic Journal — Faculty of Public Administration and Policy, Kandahar University</title>
+
+  <!-- Fonts: Inter, Playfair Display, Noto Naskh Arabic, Amiri -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Inter:wght@400;500;600;700&family=Noto+Naskh+Arabic:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet" />
+
+  <!-- Supabase JS v2 SDK -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <!-- Mammoth.js for client-side DOCX preview -->
+  <script src="https://cdn.jsdelivr.net/npm/mammoth@1.8.0/mammoth.browser.min.js"></script>
+
+  <style>
+    :root {
+      --green-950: #072219;
+      --green-900: #0b3326;
+      --green-800: #0f4534;
+      --green-700: #165c45;
+      --green-600: #1e7356;
+      --gold-600: #a88416;
+      --gold-500: #c9a227;
+      --gold-400: #dfbe4d;
+      --gold-100: #faf3dc;
+
+      --danger: #b91c1c;
+      --danger-bg: #fee2e2;
+      --warning: #b45309;
+      --warning-bg: #fef3c7;
+      --success: #15803d;
+      --success-bg: #dcfce7;
+      --info: #1d4ed8;
+      --info-bg: #dbeafe;
+
+      --font-en: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      --font-en-display: 'Playfair Display', 'Times New Roman', serif;
+      --font-ps: 'B Badr', 'Noto Naskh Arabic', 'Amiri', serif;
+      --font-fa: 'Noto Naskh Arabic', 'Amiri', 'B Badr', serif;
+
+      --radius-sm: 6px;
+      --radius-md: 10px;
+      --radius-lg: 14px;
+      --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.08);
+      --shadow-md: 0 6px 20px rgba(0, 0, 0, 0.1);
+      --shadow-lg: 0 14px 36px rgba(0, 0, 0, 0.16);
+      --transition: 0.2s ease;
+    }
+
+    /* Themes */
+    [data-theme="light"] {
+      --bg: #f6f7f5;
+      --bg-alt: #edf0ec;
+      --surface: #ffffff;
+      --surface-elevated: #ffffff;
+      --text: #16201c;
+      --text-muted: #51615a;
+      --border: #d5ddd8;
+      --input-bg: #ffffff;
+      --header-bg: linear-gradient(135deg, #0b3326 0%, #165c45 100%);
+      --header-text: #ffffff;
+    }
+
+    [data-theme="grey"] {
+      --bg: #e3e6e4;
+      --bg-alt: #d7dcd9;
+      --surface: #eef0ee;
+      --surface-elevated: #f4f6f4;
+      --text: #18221e;
+      --text-muted: #46544e;
+      --border: #bec6c1;
+      --input-bg: #f7f8f7;
+      --header-bg: linear-gradient(135deg, #102a21 0%, #1d4a3a 100%);
+      --header-text: #f3f5f4;
+    }
+
+    [data-theme="dark"] {
+      --bg: #0c1411;
+      --bg-alt: #111c18;
+      --surface: #15221d;
+      --surface-elevated: #1b2b25;
+      --text: #ecf2ef;
+      --text-muted: #a1b3ab;
+      --border: #273b33;
+      --input-bg: #0f1915;
+      --header-bg: linear-gradient(135deg, #061712 0%, #0d3024 100%);
+      --header-text: #f3f7f5;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-en);
+      line-height: 1.65;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      transition: background var(--transition), color var(--transition);
+    }
+
+    html[lang="ps"] body { font-family: var(--font-ps); font-size: 1.04rem; line-height: 1.85; }
+    html[lang="fa"] body { font-family: var(--font-fa); font-size: 1.03rem; line-height: 1.82; }
+    html[lang="en"] .display-title { font-family: var(--font-en-display); }
+
+    a { color: var(--green-700); text-decoration: none; }
+    [data-theme="dark"] a { color: var(--gold-400); }
+    a:hover { text-decoration: underline; }
+
+    .container {
+      width: 100%;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 18px;
+    }
+
+    /* Institutional Header */
+    .inst-header {
+      background: var(--header-bg);
+      color: var(--header-text);
+      border-bottom: 4px solid var(--gold-500);
+      padding: 16px 0 14px;
+    }
+    .inst-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .emblem {
+      width: 58px;
+      height: 58px;
+      border-radius: 50%;
+      border: 2px solid var(--gold-400);
+      background: rgba(255,255,255,0.08);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+    .emblem svg { width: 34px; height: 34px; fill: var(--gold-400); }
+    .brand-meta { display: flex; flex-direction: column; gap: 2px; }
+    .brand-hierarchy {
+      font-size: 0.78rem;
+      letter-spacing: 0.03em;
+      color: var(--gold-400);
+      font-weight: 600;
+    }
+    .brand-title {
+      margin: 0;
+      font-size: 1.32rem;
+      font-weight: 700;
+      line-height: 1.25;
+      color: #fff;
+    }
+    .brand-sub {
+      font-size: 0.86rem;
+      color: rgba(255,255,255,0.86);
+    }
+
+    .header-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .ctrl-group {
+      display: flex;
+      background: rgba(0,0,0,0.22);
+      border: 1px solid rgba(255,255,255,0.2);
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+    }
+    .ctrl-btn {
+      background: transparent;
+      border: none;
+      color: rgba(255,255,255,0.88);
+      padding: 6px 10px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: inherit;
+      transition: background var(--transition), color var(--transition);
+    }
+    .ctrl-btn:hover { background: rgba(255,255,255,0.14); color: #fff; }
+    .ctrl-btn.active { background: var(--gold-500); color: #092018; }
+
+    /* Navigation */
+    .navbar {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      box-shadow: var(--shadow-sm);
+    }
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      min-height: 52px;
+      flex-wrap: wrap;
+      padding: 6px 0;
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      flex-wrap: wrap;
+    }
+    .nav-btn {
+      background: transparent;
+      border: none;
+      color: var(--text);
+      padding: 8px 12px;
+      border-radius: var(--radius-sm);
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: inherit;
+      transition: background var(--transition), color var(--transition);
+    }
+    .nav-btn:hover { background: var(--bg-alt); }
+    .nav-btn.active {
+      background: var(--green-800);
+      color: #fff;
+    }
+    .nav-auth {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .user-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 4px 10px 4px 4px;
+      border-radius: 999px;
+      background: var(--bg-alt);
+      border: 1px solid var(--border);
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    html[dir="rtl"] .user-chip { padding: 4px 4px 4px 10px; }
+    .avatar-sm {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      object-fit: cover;
+      background: var(--green-800);
+      color: #fff;
+      display: inline-grid;
+      place-items: center;
+      font-size: 0.75rem;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+    .avatar-md {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      object-fit: cover;
+      background: var(--green-800);
+      color: #fff;
+      display: inline-grid;
+      place-items: center;
+      font-size: 1rem;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+    .avatar-lg {
+      width: 88px;
+      height: 88px;
+      border-radius: 50%;
+      object-fit: cover;
+      background: var(--green-800);
+      color: #fff;
+      display: inline-grid;
+      place-items: center;
+      font-size: 2rem;
+      font-weight: 700;
+      border: 3px solid var(--gold-500);
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 9px 16px;
+      border-radius: var(--radius-sm);
+      border: 1px solid transparent;
+      font-size: 0.9rem;
+      font-weight: 600;
+      font-family: inherit;
+      cursor: pointer;
+      transition: all var(--transition);
+    }
+    .btn:disabled { opacity: 0.6; cursor: not-allowed; }
+    .btn-primary { background: var(--green-800); color: #fff; }
+    .btn-primary:hover:not(:disabled) { background: var(--green-700); }
+    .btn-gold { background: var(--gold-500); color: #092018; }
+    .btn-gold:hover:not(:disabled) { background: var(--gold-400); }
+    .btn-outline { background: transparent; border-color: var(--border); color: var(--text); }
+    .btn-outline:hover:not(:disabled) { background: var(--bg-alt); }
+    .btn-danger { background: var(--danger); color: #fff; }
+    .btn-danger:hover:not(:disabled) { opacity: 0.9; }
+    .btn-success { background: var(--success); color: #fff; }
+    .btn-success:hover:not(:disabled) { opacity: 0.9; }
+    .btn-sm { padding: 6px 11px; font-size: 0.82rem; }
+
+    /* Main Content */
+    main { flex: 1; padding: 24px 0 48px; }
+    .view { display: none; }
+    .view.active { display: block; animation: fadeIn 0.2s ease; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+
+    /* Hero Banner */
+    .hero {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-top: 4px solid var(--green-800);
+      border-radius: var(--radius-lg);
+      padding: 28px;
+      margin-bottom: 22px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+    .hero h2 { margin: 0 0 8px; font-size: 1.6rem; color: var(--green-800); }
+    [data-theme="dark"] .hero h2 { color: var(--gold-400); }
+    .hero p { margin: 0; color: var(--text-muted); max-width: 720px; }
+
+    /* Search Bar */
+    .toolbar {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      flex-wrap: wrap;
+      margin-bottom: 20px;
+    }
+    .search-wrap {
+      flex: 1;
+      min-width: 240px;
+      position: relative;
+    }
+    .form-control {
+      width: 100%;
+      padding: 10px 13px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--input-bg);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.94rem;
+      transition: border-color var(--transition), box-shadow var(--transition);
+    }
+    .form-control:focus {
+      outline: none;
+      border-color: var(--green-700);
+      box-shadow: 0 0 0 3px rgba(22, 92, 69, 0.16);
+    }
+    textarea.form-control { min-height: 150px; resize: vertical; }
+
+    /* Cards & Grid */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 20px;
+      box-shadow: var(--shadow-sm);
+    }
+    .articles-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 18px;
+    }
+    .article-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      box-shadow: var(--shadow-sm);
+      transition: transform var(--transition), box-shadow var(--transition), border-color var(--transition);
+    }
+    .article-card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-md);
+      border-color: var(--gold-500);
+    }
+    .article-card-title {
+      margin: 0;
+      font-size: 1.12rem;
+      line-height: 1.38;
+      color: var(--green-900);
+      cursor: pointer;
+    }
+    [data-theme="dark"] .article-card-title { color: #f0f7f4; }
+    .article-card-title:hover { color: var(--green-600); }
+    .article-excerpt {
+      margin: 0;
+      color: var(--text-muted);
+      font-size: 0.92rem;
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    .author-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .author-meta {
+      display: flex;
+      flex-direction: column;
+      font-size: 0.84rem;
+      line-height: 1.3;
+    }
+    .author-name { font-weight: 600; color: var(--text); }
+    .author-date { color: var(--text-muted); font-size: 0.78rem; }
+
+    .card-footer {
+      margin-top: auto;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .stats-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 0.84rem;
+      color: var(--text-muted);
+    }
+
+    /* Badges */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+    .badge-pending { background: var(--warning-bg); color: var(--warning); }
+    .badge-approved { background: var(--success-bg); color: var(--success); }
+    .badge-rejected { background: var(--danger-bg); color: var(--danger); }
+    .badge-type { background: var(--gold-100); color: #6e5407; border: 1px solid rgba(201,162,39,0.4); }
+    [data-theme="dark"] .badge-type { background: rgba(201,162,39,0.18); color: var(--gold-400); }
+
+    /* Forms */
+    .form-grid { display: grid; gap: 16px; }
+    .form-group { display: flex; flex-direction: column; gap: 6px; }
+    .form-group label { font-weight: 600; font-size: 0.9rem; }
+    .form-hint { font-size: 0.8rem; color: var(--text-muted); }
+    .radio-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    .radio-tab {
+      border: 2px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 12px;
+      text-align: center;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all var(--transition);
+    }
+    .radio-tab.active {
+      border-color: var(--green-800);
+      background: rgba(15, 69, 52, 0.08);
+      color: var(--green-800);
+    }
+    [data-theme="dark"] .radio-tab.active {
+      border-color: var(--gold-500);
+      color: var(--gold-400);
+      background: rgba(201, 162, 39, 0.12);
+    }
+
+    /* Alerts / Banners */
+    .alert {
+      padding: 12px 16px;
+      border-radius: var(--radius-sm);
+      margin-bottom: 16px;
+      font-size: 0.9rem;
+      border-left: 4px solid;
+    }
+    html[dir="rtl"] .alert { border-left: none; border-right: 4px solid; }
+    .alert-error { background: var(--danger-bg); color: var(--danger); border-color: var(--danger); }
+    .alert-success { background: var(--success-bg); color: var(--success); border-color: var(--success); }
+    .alert-warning { background: var(--warning-bg); color: var(--warning); border-color: var(--warning); }
+    .alert-info { background: var(--info-bg); color: var(--info); border-color: var(--info); }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.58);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 100;
+      padding: 16px;
+      overflow-y: auto;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      width: 100%;
+      max-width: 520px;
+      max-height: 92vh;
+      overflow-y: auto;
+      box-shadow: var(--shadow-lg);
+      padding: 24px;
+      position: relative;
+    }
+    .modal-wide { max-width: 920px; }
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 16px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+    .modal-header h3 { margin: 0; font-size: 1.2rem; }
+    .modal-close {
+      background: var(--bg-alt);
+      border: none;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      font-size: 1.2rem;
+      cursor: pointer;
+      color: var(--text);
+      display: grid;
+      place-items: center;
+    }
+
+    /* Article Reader & Preview */
+    .reader-content {
+      white-space: pre-wrap;
+      line-height: 1.8;
+      font-size: 1rem;
+      margin: 16px 0;
+    }
+    .preview-frame {
+      width: 100%;
+      height: 540px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      background: #fff;
+    }
+    .docx-preview {
+      background: #fff;
+      color: #111;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 22px;
+      max-height: 540px;
+      overflow-y: auto;
+      line-height: 1.7;
+    }
+    .comments-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-top: 16px;
+    }
+    .comment-item {
+      background: var(--bg-alt);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 12px;
+      display: flex;
+      gap: 10px;
+    }
+    .comment-body { flex: 1; }
+    .comment-text { margin: 4px 0 0; font-size: 0.92rem; white-space: pre-wrap; }
+
+    /* Admin Table */
+    .table-wrap { overflow-x: auto; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.88rem;
+    }
+    th, td {
+      padding: 11px 12px;
+      border-bottom: 1px solid var(--border);
+      text-align: start;
+      vertical-align: middle;
+    }
+    th {
+      background: var(--bg-alt);
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    /* Tabs */
+    .sub-tabs {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 18px;
+      flex-wrap: wrap;
+    }
+
+    /* Toast */
+    .toast-container {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      z-index: 200;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    html[dir="rtl"] .toast-container { right: auto; left: 20px; }
+    .toast {
+      background: var(--green-900);
+      color: #fff;
+      border-left: 4px solid var(--gold-500);
+      padding: 11px 16px;
+      border-radius: var(--radius-sm);
+      box-shadow: var(--shadow-md);
+      font-size: 0.88rem;
+      max-width: 340px;
+    }
+    .toast.error { background: #7f1d1d; border-color: #fca5a5; }
+
+    /* Footer */
+    footer {
+      background: var(--green-950);
+      color: rgba(255,255,255,0.82);
+      border-top: 3px solid var(--gold-500);
+      padding: 20px 0;
+      font-size: 0.85rem;
+      text-align: center;
+    }
+    footer strong { color: var(--gold-400); }
+
+    .empty-state {
+      text-align: center;
+      padding: 40px 20px;
+      color: var(--text-muted);
+      background: var(--surface);
+      border: 1px dashed var(--border);
+      border-radius: var(--radius-md);
+    }
+
+    .hidden { display: none !important; }
+    .flex-wrap { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    .mt-1 { margin-top: 8px; }
+    .mt-2 { margin-top: 16px; }
+    .mb-2 { margin-bottom: 16px; }
+
+    @media (max-width: 720px) {
+      .brand-title { font-size: 1.08rem; }
+      .hero { padding: 18px; }
+      .hero h2 { font-size: 1.28rem; }
+      .articles-grid { grid-template-columns: 1fr; }
+      .radio-tabs { grid-template-columns: 1fr; }
+      .preview-frame { height: 380px; }
+    }
+  </style>
 </head>
 <body>
-<header><div class="wrap">
-  <button class="icon" id="menu-btn" aria-label="Menu"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
-  <h1 data-i="site"></h1>
-  <button id="me"><span class="ava" id="me-ava"></span><span id="me-name"></span></button>
-</div></header>
 
-<main class="wrap">
-  <div class="hero"><h2 data-i="hero"></h2><p data-i="free"></p></div>
-  <div class="bar">
-    <input id="search" data-p="search">
-    <select id="sort"><option value="new" data-i="newest"></option><option value="old" data-i="oldest"></option><option value="az" data-i="byname"></option></select>
-    <button class="pri" id="add" data-i="upload" hidden></button>
-  </div>
-  <div class="tabs" id="tabs">
-    <button data-t="all" data-i="t_all" class="on"></button><button data-t="article" data-i="t_article"></button><button data-t="image" data-i="t_image"></button><button data-t="pdf">PDF</button>
-  </div>
-  <div class="grid" id="grid"></div>
-  <div id="empty" data-i="empty"></div>
-</main>
-<footer>All Rights Reserved &copy; 2027</footer>
+  <!-- Institutional Header -->
+  <header class="inst-header">
+    <div class="container">
+      <div class="inst-top">
+        <div class="brand">
+          <div class="emblem" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M12 2L3 7v2h18V7l-9-5zM5 11v7H3v2h18v-2h-2v-7h-3v7h-3v-7h-2v7H8v-7H5z"/></svg>
+          </div>
+          <div class="brand-meta">
+            <div class="brand-hierarchy" data-i18n="instHierarchy">Islamic Emirate of Afghanistan · Ministry of Higher Education</div>
+            <h1 class="brand-title display-title" data-i18n="instUniversity">Kandahar University</h1>
+            <div class="brand-sub" data-i18n="instFaculty">Faculty of Public Administration and Policy — Academic Journal</div>
+          </div>
+        </div>
 
-<dialog id="drawer">
-  <div class="dhead"><span class="ava" id="d-ava"></span><strong id="d-name"></strong><button class="icon" data-close aria-label="Close">✕</button></div>
-  <nav class="menu">
-    <button data-go="all">🏠 <span data-i="home"></span></button>
-    <button data-go="article">📝 <span data-i="t_article"></span></button>
-    <button data-go="image">🖼️ <span data-i="t_image"></span></button>
-    <button data-go="pdf">📕 <span>PDF</span></button>
-    <button id="edit-profile">👤 <span data-i="myProfile"></span></button>
-    <button id="share-site">🔗 <span data-i="shareSite"></span></button>
-    <label><span data-i="themeLabel"></span><select id="theme"><option value="dark" data-i="dark"></option><option value="light" data-i="light"></option><option value="grey" data-i="grey"></option></select></label>
-    <label><span data-i="langLabel"></span><select id="lang"><option value="ps">پښتو</option><option value="fa">دری</option><option value="en">English</option></select></label>
-    <button id="auth">🔐 <span id="auth-text"></span></button>
+        <div class="header-controls">
+          <!-- Language Switcher -->
+          <div class="ctrl-group" role="group" aria-label="Language">
+            <button type="button" class="ctrl-btn" data-lang="en">EN</button>
+            <button type="button" class="ctrl-btn" data-lang="ps">پښتو</button>
+            <button type="button" class="ctrl-btn" data-lang="fa">دری</button>
+          </div>
+          <!-- Theme Switcher -->
+          <div class="ctrl-group" role="group" aria-label="Theme">
+            <button type="button" class="ctrl-btn" data-theme-btn="light" data-i18n="themeLight">Light</button>
+            <button type="button" class="ctrl-btn" data-theme-btn="grey" data-i18n="themeGrey">Grey</button>
+            <button type="button" class="ctrl-btn" data-theme-btn="dark" data-i18n="themeDark">Dark</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Navigation Bar -->
+  <nav class="navbar">
+    <div class="container">
+      <div class="nav-inner">
+        <div class="nav-links" id="navLinks">
+          <button type="button" class="nav-btn active" data-view="home" data-i18n="navHome">Home</button>
+          <button type="button" class="nav-btn" data-view="submit" data-i18n="navSubmit">Submit Article</button>
+          <button type="button" class="nav-btn" data-view="my-articles" data-i18n="navMyArticles">My Articles</button>
+          <button type="button" class="nav-btn" data-view="about" data-i18n="navAbout">About the Journal</button>
+          <button type="button" class="nav-btn hidden" id="navAdminBtn" data-view="admin" data-i18n="navAdmin">Admin Dashboard</button>
+          <button type="button" class="nav-btn hidden" id="navProfileBtn" data-view="profile" data-i18n="navProfile">Profile</button>
+        </div>
+
+        <div class="nav-auth" id="navAuth">
+          <button type="button" class="btn btn-outline btn-sm" id="btnOpenLogin" data-i18n="btnLogin">Login</button>
+          <button type="button" class="btn btn-gold btn-sm" id="btnOpenRegister" data-i18n="btnRegister">Register</button>
+        </div>
+      </div>
+    </div>
   </nav>
-  <div class="about">
-    <small data-i="compiler"></small><p data-i="name"></p>
-    <small data-i="contact"></small><div class="links" id="links"></div>
+
+  <!-- Main Content -->
+  <main class="container">
+    <!-- Global Setup / Error Banner -->
+    <div id="globalBanner" class="alert alert-warning hidden"></div>
+
+    <!-- HOME VIEW -->
+    <section id="view-home" class="view active">
+      <div class="hero">
+        <div>
+          <h2 class="display-title" data-i18n="heroTitle">Peer-Reviewed Research in Public Administration & Policy</h2>
+          <p data-i18n="heroSubtitle">Explore approved scholarly articles, policy analyses, and institutional research published by faculty, researchers, and scholars of Kandahar University.</p>
+        </div>
+        <div class="flex-wrap">
+          <button type="button" class="btn btn-primary" data-goto="submit" data-i18n="heroCtaSubmit">Submit an Article</button>
+          <button type="button" class="btn btn-outline" data-goto="about" data-i18n="heroCtaAbout">Learn More</button>
+        </div>
+      </div>
+
+      <div class="toolbar">
+        <div class="search-wrap">
+          <input type="search" id="searchInput" class="form-control" data-i18n-placeholder="searchPlaceholder" placeholder="Search approved articles by title or author..." />
+        </div>
+        <select id="typeFilter" class="form-control" style="width:auto;min-width:150px;">
+          <option value="all" data-i18n="filterAll">All Types</option>
+          <option value="text" data-i18n="filterText">Text Articles</option>
+          <option value="document" data-i18n="filterDoc">PDF / DOCX</option>
+        </select>
+        <button type="button" class="btn btn-outline btn-sm" id="btnRefreshFeed" data-i18n="btnRefresh">Refresh</button>
+      </div>
+
+      <div id="articlesContainer" class="articles-grid"></div>
+    </section>
+
+    <!-- SUBMIT ARTICLE VIEW -->
+    <section id="view-submit" class="view">
+      <div class="card" style="max-width:780px;margin:0 auto;">
+        <h2 class="display-title" style="margin-top:0;" data-i18n="submitTitle">Submit a New Article</h2>
+        <p class="form-hint mb-2" data-i18n="submitDesc">All submissions are saved with status "Pending" and reviewed by the journal administrators before public publication.</p>
+
+        <div id="submitAuthNotice" class="alert alert-info hidden"></div>
+
+        <form id="submitArticleForm" class="form-grid">
+          <div class="form-group">
+            <label data-i18n="labelArticleType">Submission Type</label>
+            <div class="radio-tabs">
+              <div class="radio-tab active" data-subtype="text" id="tabTypeText" data-i18n="typeText">Text Article</div>
+              <div class="radio-tab" data-subtype="document" id="tabTypeDoc" data-i18n="typeDoc">Document Article (PDF / DOCX)</div>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="articleTitle" data-i18n="labelTitle">Article Title *</label>
+            <input type="text" id="articleTitle" class="form-control" required maxlength="250" />
+          </div>
+
+          <div class="form-group" id="groupTextContent">
+            <label for="articleContent" data-i18n="labelContent">Article Content *</label>
+            <textarea id="articleContent" class="form-control" rows="10"></textarea>
+          </div>
+
+          <div class="form-group hidden" id="groupDocUpload">
+            <label for="articleFile" data-i18n="labelFile">Upload Document (PDF or DOCX, max 15 MB) *</label>
+            <input type="file" id="articleFile" class="form-control" accept=".pdf,.docx,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document" />
+            <div id="selectedFileInfo" class="form-hint"></div>
+          </div>
+
+          <div class="form-group">
+            <label for="articleSummary" data-i18n="labelAbstract">Brief Abstract / Summary (optional for document uploads)</label>
+            <textarea id="articleSummary" class="form-control" rows="3" style="min-height:90px;"></textarea>
+          </div>
+
+          <div id="submitFeedback"></div>
+
+          <div class="flex-wrap">
+            <button type="submit" class="btn btn-primary" id="btnSubmitArticle" data-i18n="btnSubmit">Submit for Review</button>
+            <button type="reset" class="btn btn-outline" data-i18n="btnClear">Clear</button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- MY ARTICLES VIEW -->
+    <section id="view-my-articles" class="view">
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:16px;">
+          <h2 class="display-title" style="margin:0;" data-i18n="myArticlesTitle">My Submitted Articles</h2>
+          <button type="button" class="btn btn-primary btn-sm" data-goto="submit" data-i18n="navSubmit">Submit Article</button>
+        </div>
+        <div id="myArticlesContainer"></div>
+      </div>
+    </section>
+
+    <!-- ABOUT VIEW -->
+    <section id="view-about" class="view">
+      <div class="card" style="max-width:860px;margin:0 auto;">
+        <h2 class="display-title" style="margin-top:0;color:var(--green-800);" data-i18n="aboutTitle">About the Journal</h2>
+        <p data-i18n="aboutP1">The Academic Journal of the Faculty of Public Administration and Policy at Kandahar University is dedicated to advancing scholarly research, evidence-based governance, public policy analysis, and institutional development across Afghanistan and the region.</p>
+        <h3 data-i18n="aboutMissionTitle">Mission & Scope</h3>
+        <p data-i18n="aboutMissionText">We publish original research articles, policy briefs, and analytical essays in English, Pashto, and Dari. Topics include public administration, local governance, public finance, administrative ethics, and institutional reform.</p>
+        <h3 data-i18n="aboutReviewTitle">Review & Publication Process</h3>
+        <p data-i18n="aboutReviewText">Every submitted manuscript enters the system with a pending status. Appointed journal administrators review all text and document submissions (PDF/DOCX up to 15 MB) before approving them for public access.</p>
+        <h3 data-i18n="aboutInstTitle">Institutional Affiliation</h3>
+        <ul>
+          <li data-i18n="instCountry">Islamic Emirate of Afghanistan</li>
+          <li data-i18n="instMinistry">Ministry of Higher Education</li>
+          <li data-i18n="instUniversity">Kandahar University</li>
+          <li data-i18n="instFacultyShort">Faculty of Public Administration and Policy</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ADMIN DASHBOARD VIEW -->
+    <section id="view-admin" class="view">
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:16px;">
+          <h2 class="display-title" style="margin:0;" data-i18n="adminTitle">Administrator Dashboard</h2>
+          <button type="button" class="btn btn-outline btn-sm" id="btnRefreshAdmin" data-i18n="btnRefresh">Refresh</button>
+        </div>
+
+        <div class="sub-tabs">
+          <button type="button" class="btn btn-primary btn-sm" data-admin-filter="pending" data-i18n="statusPending">Pending</button>
+          <button type="button" class="btn btn-outline btn-sm" data-admin-filter="approved" data-i18n="statusApproved">Approved</button>
+          <button type="button" class="btn btn-outline btn-sm" data-admin-filter="rejected" data-i18n="statusRejected">Rejected</button>
+          <button type="button" class="btn btn-outline btn-sm" data-admin-filter="all" data-i18n="filterAll">All</button>
+        </div>
+
+        <div id="adminContainer"></div>
+      </div>
+    </section>
+
+    <!-- PROFILE VIEW -->
+    <section id="view-profile" class="view">
+      <div class="card" style="max-width:680px;margin:0 auto;">
+        <h2 class="display-title" style="margin-top:0;" data-i18n="profileTitle">Profile & Account Settings</h2>
+
+        <div style="display:flex;align-items:center;gap:18px;flex-wrap:wrap;margin-bottom:20px;">
+          <div id="profileAvatarPreview" class="avatar-lg">U</div>
+          <div>
+            <div style="font-weight:700;font-size:1.1rem;" id="profileDisplayName">—</div>
+            <div class="form-hint" id="profileDisplayEmail">—</div>
+            <div class="form-hint" id="profileDisplayMeta">—</div>
+          </div>
+        </div>
+
+        <form id="profileForm" class="form-grid">
+          <div class="form-group">
+            <label for="profileFullName" data-i18n="labelFullName">Full Name</label>
+            <input type="text" id="profileFullName" class="form-control" required maxlength="120" />
+          </div>
+
+          <div class="form-group">
+            <label for="profileAvatarInput" data-i18n="labelProfilePhoto">Profile Photo (JPG, PNG, WebP — max 3 MB)</label>
+            <input type="file" id="profileAvatarInput" class="form-control" accept="image/png,image/jpeg,image/webp" />
+          </div>
+
+          <div id="profileFeedback"></div>
+
+          <div class="flex-wrap">
+            <button type="submit" class="btn btn-primary" id="btnSaveProfile" data-i18n="btnSaveProfile">Save Changes</button>
+            <button type="button" class="btn btn-danger" id="btnLogoutProfile" data-i18n="btnLogout">Logout</button>
+          </div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div><strong data-i18n="instUniversity">Kandahar University</strong> · <span data-i18n="instFacultyShort">Faculty of Public Administration and Policy</span></div>
+      <div class="mt-1" data-i18n="footerCopy">Islamic Emirate of Afghanistan · Ministry of Higher Education · Academic Journal Portal</div>
+    </div>
+  </footer>
+
+  <!-- Auth Modal -->
+  <div class="modal-backdrop" id="authModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 id="authModalTitle" data-i18n="btnLogin">Login</h3>
+        <button type="button" class="modal-close" data-close-modal="authModal">&times;</button>
+      </div>
+
+      <div class="sub-tabs" style="margin-bottom:14px;">
+        <button type="button" class="btn btn-primary btn-sm" id="authTabLogin" data-i18n="btnLogin">Login</button>
+        <button type="button" class="btn btn-outline btn-sm" id="authTabRegister" data-i18n="btnRegister">Register</button>
+      </div>
+
+      <form id="authForm" class="form-grid">
+        <div class="form-group hidden" id="authNameGroup">
+          <label for="authFullName" data-i18n="labelFullName">Full Name</label>
+          <input type="text" id="authFullName" class="form-control" maxlength="120" />
+        </div>
+        <div class="form-group">
+          <label for="authEmail" data-i18n="labelEmail">Email Address</label>
+          <input type="email" id="authEmail" class="form-control" required />
+        </div>
+        <div class="form-group">
+          <label for="authPassword" data-i18n="labelPassword">Password</label>
+          <input type="password" id="authPassword" class="form-control" required minlength="6" />
+        </div>
+        <div id="authFeedback"></div>
+        <button type="submit" class="btn btn-primary" id="authSubmitBtn" data-i18n="btnLogin">Login</button>
+      </form>
+    </div>
   </div>
-</dialog>
 
-<dialog id="profile"><form id="p-form">
-  <h3 data-i="welcome"></h3><p data-i="welcomeText"></p>
-  <span class="ava big" id="p-ava">👤</span>
-  <div><label class="filebtn"><span data-i="photo"></span><input type="file" id="p-photo" accept="image/*"></label></div>
-  <input id="p-name" data-p="fullName" maxlength="50" required>
-  <button class="pri" data-i="enter"></button>
-  <button type="button" data-close id="p-cancel" data-i="close"></button>
-</form></dialog>
+  <!-- Article Reader Modal -->
+  <div class="modal-backdrop" id="readerModal">
+    <div class="modal modal-wide">
+      <div class="modal-header">
+        <h3 id="readerTitle">Article</h3>
+        <button type="button" class="modal-close" data-close-modal="readerModal">&times;</button>
+      </div>
+      <div id="readerBody"></div>
+    </div>
+  </div>
 
-<dialog id="login-box"><form id="login-form">
-  <h3 data-i="login"></h3>
-  <input id="email" type="email" data-p="email" required dir="ltr">
-  <input id="pass" type="password" data-p="pass" required dir="ltr">
-  <button class="pri" data-i="signin"></button><button type="button" data-close data-i="close"></button>
-</form></dialog>
+  <!-- Toast Container -->
+  <div class="toast-container" id="toastContainer"></div>
 
-<dialog id="add-box"><form id="add-form">
-  <h3 data-i="newitem"></h3>
-  <select id="type"><option value="article" data-i="o_article"></option><option value="image" data-i="o_image"></option><option value="pdf">PDF</option></select>
-  <input id="title" data-p="title" required>
-  <input id="file" type="file">
-  <div class="preview" id="preview"></div>
-  <textarea id="text" rows="6" data-p="text"></textarea>
-  <button class="pri" id="publish" data-i="publish"></button><button type="button" data-close data-i="close"></button>
-</form></dialog>
+  <script>
+    (() => {
+      "use strict";
 
-<dialog id="view-box"><div id="v-box">
-  <h3 id="v-title" dir="auto"></h3>
-  <div id="v-media"></div>
-  <p id="v-text" dir="auto"></p>
-  <div class="tools" id="v-tools"></div>
-  <div id="v-acts"></div>
-  <h3 data-i="comments"></h3>
-  <div id="c-list"></div>
-  <form id="c-form">
-    <div class="chips" id="chips"></div>
-    <textarea id="c-body" data-p="yourComment" rows="2" maxlength="1000" required></textarea>
-    <button class="pri" id="c-send" data-i="send"></button>
-  </form>
-  <div class="end"><button data-close data-i="close"></button></div>
-</div></dialog>
+      /* =====================================================================
+         1. SUPABASE CONFIGURATION
+         ===================================================================== */
+      const SUPABASE_URL = "https://ejbdprlaqyempskbtyfi.supabase.co";
+      const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_69QnyT1_J8bNx4ej8ZwuFw_ARb8fj_X";
 
-<script>
-// ===== ستاسو معلومات =====
-const SUPABASE_URL = "https://pjidjqvtkrkzlaehyeae.supabase.co";
-const SUPABASE_KEY = "sb_publishable_gyvQN4LMYUPFhKSVtWtC-w_OQsNSMMY";   // هیڅکله secret key مه لیکئ
-const EMAIL = "rahmatullahsadat8521@gmail.com";
-const PHONE = "93709096716";
-const TELEGRAM = "rahmatsadat852";
+      let sb = null;
+      try {
+        if (window.supabase && typeof window.supabase.createClient === "function") {
+          sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY, {
+            auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true }
+          });
+        }
+      } catch (err) {
+        console.error("Supabase initialization error:", err);
+      }
 
-// ===== ژبي =====
-const K = 'site hero free search newest oldest byname t_all t_article t_image empty home myProfile shareSite themeLabel langLabel dark light grey compiler name contact call wa tg mail welcome welcomeText photo fullName enter close login logout signin email pass upload uploading newitem o_article o_image title text publish view read download more confirm loadErr noDelete noLogin noPublish big comments yourComment send react share copied socialErr noComments'.split(' ');
-const L = {
- ps:'پښتو ډیجیټل کتابتون|انځورونه، لیکنې او PDF کتابونه|ټولو ته وړیا|د سرلیک نوم ولیکئ...|نوي لومړی|زاړه لومړی|د نوم له مخي|ټول|لیکنې|انځورونه|تر اوسه هیڅ نه دي خپاره سوي.|کور پاڼه|زما پروفایل|ویبسایټ شریک کړئ|رنګ|ژبه|تیاره|روښانه|خړ|ترتیب کوونکی|رحمت الله سعادت|زما سره اړیکه|زنګ|واټساپ|ټلګرام|ایمیل|ښه راغلاست!|خپل بشپړ نوم او عکس داخل کړئ.|عکس وټاکئ|بشپړ نوم|ننوزئ|بندول|ادمین ننوتل|د ادمین وتل|ننوتل|ایمیل|پټ نوم|➕ اپلوډ|اپلوډ کېږي...|نوی توکی|لیکنه|انځور|سرلیک|لیکنه یا تشریح|خپور کړئ|کتل|لوستل|ډاونلوډ|نور ولولئ|دا پاک کړو؟|معلومات را نه غلل. انټرنېټ وګورئ.|پاک نه سو: |ایمیل یا پټ نوم سم نه دی.|خپور نه سو: |فایل له 50MB څخه لوی دی.|کمینټونه|خپل کمینټ ولیکئ...|ولېږئ|غبرګون|شریک کړئ|لینک کاپي سو.|دا کار ونه سو. بیا هڅه وکړئ.|لا کوم کمینټ نسته.'.split('|'),
- fa:'کتابخانه دیجیتال پښتو|تصاویر، نوشته‌ها و کتاب‌های PDF|رایگان برای همه|عنوان را بنویسید...|جدیدترین|قدیمی‌ترین|بر اساس نام|همه|نوشته‌ها|تصاویر|تا هنوز چیزی نشر نشده است.|صفحه اصلی|پروفایل من|اشتراک ویبسایت|رنگ|زبان|تاریک|روشن|خاکستری|ترتیب‌کننده|رحمت‌الله سعادت|تماس با من|تماس|واتساپ|تلگرام|ایمیل|خوش آمدید!|نام کامل و عکس خود را وارد کنید.|انتخاب عکس|نام کامل|داخل شوید|بستن|ورود ادمین|خروج ادمین|ورود|ایمیل|رمز عبور|➕ آپلود|در حال آپلود...|مورد جدید|نوشته|تصویر|عنوان|نوشته یا توضیحات|نشر کنید|دیدن|خواندن|دانلود|ادامه|حذف شود؟|معلومات دریافت نشد. انترنت را بررسی کنید.|حذف نشد: |ایمیل یا رمز عبور درست نیست.|نشر نشد: |فایل بزرگتر از 50MB است.|نظرها|نظر خود را بنویسید...|ارسال|واکنش|اشتراک|لینک کاپی شد.|انجام نشد. دوباره کوشش کنید.|هنوز نظری نیست.'.split('|'),
- en:'Pashto Digital Library|Images, articles and PDF books|Free for everyone|Search by title...|Newest first|Oldest first|By name|All|Articles|Images|Nothing has been published yet.|Home|My profile|Share website|Color|Language|Dark|White|Grey|Compiled by|Rahmatullah Sadat|Contact me|Call|WhatsApp|Telegram|Email|Welcome!|Enter your full name and photo.|Choose photo|Full name|Enter|Close|Admin login|Admin log out|Sign in|Email|Password|➕ Upload|Uploading...|New item|Article|Image|Title|Text or description|Publish|View|Read|Download|Read more|Delete this?|Could not load. Check your internet.|Could not delete: |Wrong email or password.|Could not publish: |The file is larger than 50MB.|Comments|Write your comment...|Send|React|Share|Link copied.|That did not work. Try again.|No comments yet.'.split('|')
-};
-const SUGGEST = {
- ps:['ماشاءالله 🌹','ډېر ښه!','الله دې خير درکړي 🤲','مننه ستاسو','ډېر ګټور معلومات 👏'],
- fa:['ماشاءالله 🌹','بسیار عالی!','خداوند خیرتان دهد 🤲','تشکر از شما','معلومات بسیار مفید 👏'],
- en:['MashaAllah 🌹','Great work!','May God reward you 🤲','Thank you','Very useful 👏']
-};
-const RX = {like:'👍',love:'❤️',care:'🥰',haha:'😂',wow:'😮',sad:'😢',angry:'😡'};
-
-const $ = id => document.getElementById(id);
-const store = (k,v) => { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k,v); } catch(e) {} return null; };
-let lang = store('lang') || 'ps', theme = store('theme') || 'dark';
-if (!L[lang]) lang = 'ps';
-const T = k => L[lang][K.indexOf(k)];
-let items = [], stats = {}, filter = 'all', token = null, current = null, profile = null, loadFailed = false;
-try { token = sessionStorage.getItem('token'); } catch(e) {}
-try { profile = JSON.parse(store('profile')); } catch(e) {}
-let visitor = store('visitor');
-if (!visitor) {
-  visitor = '10000000-1000-4000-8000-100000000000'.replace(/[018]/g, c => (c ^ crypto.getRandomValues(new Uint8Array(1))[0] & 15 >> c / 4).toString(16));
-  store('visitor', visitor);
-}
-
-function el(tag, cls, text) {
-  const e = document.createElement(tag);
-  if (cls) e.className = cls;
-  if (text !== undefined) e.textContent = text;
-  return e;
-}
-function svg(path) {
-  const s = document.createElementNS('http://www.w3.org/2000/svg','svg');
-  s.setAttribute('viewBox','0 0 24 24'); s.innerHTML = path;
-  return s;
-}
-async function api(path, opts = {}) {
-  const headers = {apikey: SUPABASE_KEY, ...opts.headers};
-  if (token) headers.Authorization = 'Bearer ' + token;
-  const r = await fetch(SUPABASE_URL + path, {...opts, headers});
-  if (!r.ok) {
-    if (token && (r.status === 401 || r.status === 403)) setToken(null);
-    throw new Error(await r.text());
-  }
-  const t = await r.text();
-  return t ? JSON.parse(t) : null;
-}
-const post = (path, data) => api(path, {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify(data)});
-const fileUrl = p => SUPABASE_URL + '/storage/v1/object/public/files/' + p;
-
-// ===== PDF preview =====
-let pdfReady;
-function pdfLib() {
-  return pdfReady || (pdfReady = new Promise((ok, no) => {
-    const base = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/';
-    const s = el('script'); s.src = base + 'pdf.min.js';
-    s.onload = () => { pdfjsLib.GlobalWorkerOptions.workerSrc = base + 'pdf.worker.min.js'; ok(pdfjsLib); };
-    s.onerror = () => { pdfReady = null; s.remove(); no(new Error('pdf.js')); };
-    document.head.append(s);
-  }));
-}
-async function pdfPage(src) {
-  const lib = await pdfLib();
-  const doc = await lib.getDocument({...src, isEvalSupported:false}).promise;
-  const page = await doc.getPage(1);
-  const vp = page.getViewport({scale: 640 / page.getViewport({scale:1}).width});
-  const c = el('canvas'); c.width = vp.width; c.height = vp.height;
-  await page.render({canvasContext: c.getContext('2d'), viewport: vp}).promise;
-  doc.destroy();
-  return c;
-}
-const pdfCache = {};
-// لومړی خوندي سوی کوچنی انځور ښیي؛ که نه وي، له PDF څخه ئې جوړوي
-function pdfThumb(path, cls) {
-  const img = el('img', cls); img.alt = 'PDF'; img.loading = 'lazy';
-  img.onerror = async () => {
-    const box = el('div', cls, 'PDF'); img.replaceWith(box);
-    try {
-      const c = await (pdfCache[path] || (pdfCache[path] = pdfPage({url: fileUrl(path)})));
-      const copy = el('canvas', cls); copy.width = c.width; copy.height = c.height; copy.getContext('2d').drawImage(c,0,0);
-      copy.onclick = box.onclick; box.replaceWith(copy);
-    } catch(e) { delete pdfCache[path]; }
-  };
-  img.src = fileUrl(path + '.jpg');
-  return img;
-}
-
-// ===== کارتونه =====
-function render() {
-  const q = $('search').value.trim().toLowerCase(), sort = $('sort').value;
-  const list = items.filter(i => (filter === 'all' || i.type === filter) && i.title.toLowerCase().includes(q));
-  list.sort((a,b) => sort === 'az' ? a.title.localeCompare(b.title, lang) : (sort === 'old' ? 1 : -1) * (new Date(a.created_at) - new Date(b.created_at)));
-  $('grid').replaceChildren(...list.map(card));
-  $('empty').hidden = list.length > 0;
-  $('empty').textContent = T(loadFailed ? 'loadErr' : 'empty');
-}
-function downloadLink(i) {
-  const a = el('a','btn','⬇ ' + T('download'));
-  a.href = fileUrl(i.file_path) + '?download=' + encodeURIComponent(i.title + '.' + i.file_path.split('.').pop());
-  return a;
-}
-function card(i) {
-  const c = el('article', 'card' + (i.type === 'article' ? ' text' : '')), b = el('div','body');
-  const open = () => openItem(i);
-  if (i.type === 'image') { const m = el('img','thumb'); m.src = fileUrl(i.file_path); m.alt = i.title; m.loading = 'lazy'; m.onclick = open; c.append(m); }
-  if (i.type === 'pdf') {
-    const holder = el('div'); holder.onclick = open; holder.append(pdfThumb(i.file_path, 'thumb')); c.append(holder);
-  }
-  const meta = el('div','meta');
-  meta.append(el('span','',new Date(i.created_at).toLocaleDateString(lang === 'en' ? 'en-GB' : 'fa-AF')), el('span','',i.type === 'pdf' ? 'PDF' : ''));
-  const h = el('h3','',i.title); h.onclick = open; h.dir = 'auto';
-  b.append(meta, h);
-  if (i.body) { const p = el('p','clip',i.body); p.dir = 'auto'; b.append(p); }
-  const tools = el('div','tools');
-  const view = el('button','',T(i.type === 'article' ? 'more' : i.type === 'pdf' ? 'read' : 'view')); view.onclick = open;
-  tools.append(view);
-  if (i.file_path) tools.append(downloadLink(i));
-  if (token) { const d = el('button','del','🗑'); d.onclick = () => remove(i); tools.append(d); }
-  b.append(tools);
-  const acts = el('div'); drawActions(acts, i);
-  c.append(b, acts);
-  return c;
-}
-
-// ===== reactions، کمینټ، شریکول =====
-function drawActions(box, i) {
-  const s = stats[i.id] || {reactions:{}, comments:0, mine:null};
-  box.className = 'acts'; box.dataset.id = i.id;
-  const chips = Object.keys(RX).filter(k => s.reactions[k]).map(k => {
-    const b = el('button','pill' + (s.mine === k ? ' mine' : ''), RX[k] + ' ' + s.reactions[k]);
-    b.onclick = () => react(i, s.mine === k ? null : k);
-    return b;
-  });
-  const add = el('button','pill', '🙂+'); add.title = T('react');
-  add.onclick = e => {
-    e.stopPropagation();
-    const open = box.querySelector('.picker');
-    closePickers();
-    if (open) return;
-    const p = el('div','picker');
-    Object.entries(RX).forEach(([k,emoji]) => {
-      const b = el('button','',emoji); b.title = k;
-      b.onclick = () => react(i, s.mine === k ? null : k);
-      p.append(b);
-    });
-    box.append(p);
-  };
-  const com = el('button','pill'); com.title = T('comments');
-  com.append(svg('<path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/>'), String(s.comments));
-  com.onclick = () => openItem(i);
-  const share = el('button','pill share'); share.title = T('share');
-  share.append(svg('<path d="M14 5l7 6.5-7 6.5v-4C8 14 5 16 3 19c.5-6 4-10 11-10.5z"/>'));
-  share.onclick = () => share_(i.title, pageUrl() + '?post=' + i.id);
-  box.replaceChildren(...chips, add, com, share);
-}
-const closePickers = () => document.querySelectorAll('.picker').forEach(p => p.remove());
-document.addEventListener('click', closePickers);
-const redrawActions = () => document.querySelectorAll('.acts').forEach(box => {
-  const i = items.find(x => String(x.id) === box.dataset.id); if (i) drawActions(box, i);
-});
-async function loadStats() {
-  try {
-    const rows = await post('/rest/v1/rpc/item_stats', {p_visitor: visitor});
-    stats = Object.fromEntries(rows.map(r => [r.item_id, r]));
-    redrawActions();
-  } catch(e) {}
-}
-async function react(i, kind) {
-  closePickers();
-  try { await post('/rest/v1/rpc/set_reaction', {p_item: i.id, p_visitor: visitor, p_reaction: kind}); await loadStats(); }
-  catch(e) { alert(T('socialErr')); }
-}
-const pageUrl = () => location.origin + location.pathname;
-async function share_(title, url) {
-  if (navigator.share) return void navigator.share({title, url}).catch(() => {});
-  try { await navigator.clipboard.writeText(url); alert(T('copied')); } catch(e) { prompt(T('share'), url); }
-}
-function openItem(i) {
-  current = i;
-  $('v-title').textContent = i.title;
-  $('v-text').textContent = i.body || '';
-  $('v-media').replaceChildren();
-  $('v-tools').replaceChildren();
-  if (i.type === 'image') { const m = el('img'); m.src = fileUrl(i.file_path); m.alt = i.title; $('v-media').append(m); }
-  if (i.type === 'pdf') {
-    $('v-media').append(pdfThumb(i.file_path, ''));
-    const a = el('a','btn pri',T('read')); a.href = fileUrl(i.file_path); a.target = '_blank'; a.rel = 'noopener';
-    $('v-tools').append(a);
-  }
-  if (i.file_path) $('v-tools').append(downloadLink(i));
-  drawActions($('v-acts'), i);
-  $('c-list').replaceChildren();
-  $('c-body').value = '';
-  $('chips').replaceChildren(...SUGGEST[lang].map(text => {
-    const b = el('button','',text); b.type = 'button';
-    b.onclick = () => { $('c-body').value = text; $('c-body').focus(); };
-    return b;
-  }));
-  if (!$('view-box').open) $('view-box').showModal();
-  $('view-box').scrollTop = 0;
-  loadComments();
-}
-async function loadComments() {
-  const id = current.id;
-  let rows;
-  try { rows = await api('/rest/v1/comments?item_id=eq.' + id + '&order=created_at.asc'); }
-  catch(e) { return $('c-list').replaceChildren(el('p','meta',T('socialErr'))); }
-  if (current.id !== id) return;
-  $('c-list').replaceChildren(...(rows.length ? rows.map(c => {
-    const d = el('div','comment'), bubble = el('div','bubble');
-    bubble.dir = 'auto'; bubble.append(el('strong','',c.name), c.body);
-    d.append(el('span','ava',[...c.name][0]), bubble);
-    if (token) {
-      const x = el('button','icon del','🗑');
-      x.onclick = async () => {
-        if (!confirm(T('confirm'))) return;
-        try { await api('/rest/v1/comments?id=eq.' + c.id, {method:'DELETE'}); } catch(e) { alert(T('noDelete') + e.message); }
-        loadComments(); loadStats();
+      /* =====================================================================
+         2. MULTILINGUAL TRANSLATIONS (EN, PS, FA)
+         ===================================================================== */
+      const I18N = {
+        en: {
+          instHierarchy: "Islamic Emirate of Afghanistan · Ministry of Higher Education",
+          instCountry: "Islamic Emirate of Afghanistan",
+          instMinistry: "Ministry of Higher Education",
+          instUniversity: "Kandahar University",
+          instFaculty: "Faculty of Public Administration and Policy — Academic Journal",
+          instFacultyShort: "Faculty of Public Administration and Policy",
+          themeLight: "Light",
+          themeGrey: "Grey",
+          themeDark: "Dark",
+          navHome: "Home",
+          navSubmit: "Submit Article",
+          navMyArticles: "My Articles",
+          navAbout: "About the Journal",
+          navAdmin: "Admin Dashboard",
+          navProfile: "Profile",
+          btnLogin: "Login",
+          btnRegister: "Register",
+          btnLogout: "Logout",
+          btnRefresh: "Refresh",
+          btnSubmit: "Submit for Review",
+          btnClear: "Clear",
+          btnSaveProfile: "Save Changes",
+          btnRead: "Read Article",
+          btnDownload: "Download File",
+          btnShare: "Copy Link",
+          btnApprove: "Approve",
+          btnReject: "Reject",
+          btnDelete: "Delete",
+          btnLike: "Like",
+          btnLiked: "Liked",
+          btnPostComment: "Post Comment",
+          heroTitle: "Peer-Reviewed Research in Public Administration & Policy",
+          heroSubtitle: "Explore approved scholarly articles, policy analyses, and institutional research published by faculty, researchers, and scholars of Kandahar University.",
+          heroCtaSubmit: "Submit an Article",
+          heroCtaAbout: "Learn More",
+          searchPlaceholder: "Search approved articles by title or author...",
+          filterAll: "All",
+          filterText: "Text Articles",
+          filterDoc: "PDF / DOCX",
+          submitTitle: "Submit a New Article",
+          submitDesc: "All submissions are saved with status \"Pending\" and reviewed by the journal administrators before public publication.",
+          labelArticleType: "Submission Type",
+          typeText: "Text Article",
+          typeDoc: "Document Article (PDF / DOCX)",
+          labelTitle: "Article Title *",
+          labelContent: "Article Content *",
+          labelFile: "Upload Document (PDF or DOCX, max 15 MB) *",
+          labelAbstract: "Brief Abstract / Summary (optional for document uploads)",
+          labelFullName: "Full Name",
+          labelEmail: "Email Address",
+          labelPassword: "Password",
+          labelProfilePhoto: "Profile Photo (JPG, PNG, WebP — max 3 MB)",
+          myArticlesTitle: "My Submitted Articles",
+          adminTitle: "Administrator Dashboard",
+          profileTitle: "Profile & Account Settings",
+          statusPending: "Pending",
+          statusApproved: "Approved",
+          statusRejected: "Rejected",
+          aboutTitle: "About the Journal",
+          aboutP1: "The Academic Journal of the Faculty of Public Administration and Policy at Kandahar University is dedicated to advancing scholarly research, evidence-based governance, public policy analysis, and institutional development across Afghanistan and the region.",
+          aboutMissionTitle: "Mission & Scope",
+          aboutMissionText: "We publish original research articles, policy briefs, and analytical essays in English, Pashto, and Dari. Topics include public administration, local governance, public finance, administrative ethics, and institutional reform.",
+          aboutReviewTitle: "Review & Publication Process",
+          aboutReviewText: "Every submitted manuscript enters the system with a pending status. Appointed journal administrators review all text and document submissions (PDF/DOCX up to 15 MB) before approving them for public access.",
+          aboutInstTitle: "Institutional Affiliation",
+          footerCopy: "Islamic Emirate of Afghanistan · Ministry of Higher Education · Academic Journal Portal",
+          noArticles: "No approved articles found yet.",
+          noMyArticles: "You have not submitted any articles yet.",
+          noAdminArticles: "No articles match this filter.",
+          loginRequired: "Please login or create an account to continue.",
+          commentsTitle: "Comments",
+          commentPlaceholder: "Write your academic comment or feedback...",
+          noComments: "No comments yet. Be the first to comment.",
+          linkCopied: "Article link copied to clipboard.",
+          fileTooLarge: "File size exceeds the 15 MB limit.",
+          invalidFileType: "Only PDF and DOCX files are allowed.",
+          avatarTooLarge: "Profile photo must be under 3 MB.",
+          loading: "Loading...",
+          authorCol: "Author",
+          titleCol: "Title",
+          typeCol: "Type",
+          statusCol: "Status",
+          dateCol: "Date",
+          actionsCol: "Actions",
+          memberSince: "Member since",
+          roleLabel: "Role"
+        },
+        ps: {
+          instHierarchy: "د افغانستان اسلامي امارت · د لوړو زده کړو وزارت",
+          instCountry: "د افغانستان اسلامي امارت",
+          instMinistry: "د لوړو زده کړو وزارت",
+          instUniversity: "کندهار پوهنتون",
+          instFaculty: "د عامه ادارې او پالیسۍ پوهنځی — علمي مجله",
+          instFacultyShort: "د عامه ادارې او پالیسۍ پوهنځی",
+          themeLight: "روښانه",
+          themeGrey: "خړ",
+          themeDark: "تیاره",
+          navHome: "کورپاڼه",
+          navSubmit: "مقاله واستوئ",
+          navMyArticles: "زما مقالې",
+          navAbout: "د مجلې په اړه",
+          navAdmin: "د مدیر ډشبورډ",
+          navProfile: "پروفایل",
+          btnLogin: "ننوتل",
+          btnRegister: "نوم لیکنه",
+          btnLogout: "وتل",
+          btnRefresh: "تازه کول",
+          btnSubmit: "د کتنې لپاره واستوئ",
+          btnClear: "پاکول",
+          btnSaveProfile: "بدلونونه خوندي کړئ",
+          btnRead: "مقاله ولولئ",
+          btnDownload: "فایل ډاونلوډ کړئ",
+          btnShare: "لینک کاپي کړئ",
+          btnApprove: "تاییدول",
+          btnReject: "ردول",
+          btnDelete: "ړنګول",
+          btnLike: "خوښول",
+          btnLiked: "خوښه شوې",
+          btnPostComment: "نظر ثبت کړئ",
+          heroTitle: "د عامه ادارې او پالیسۍ په برخه کې علمي څېړنې",
+          heroSubtitle: "د کندهار پوهنتون د استادانو، څېړونکو او پوهانو تایید شوې علمي مقالې، د پالیسۍ شننې او څېړنیز آثار وګورئ.",
+          heroCtaSubmit: "مقاله وسپارئ",
+          heroCtaAbout: "نور معلومات",
+          searchPlaceholder: "د سرلیک یا لیکوال له مخې تایید شوې مقالې ولټوئ...",
+          filterAll: "ټول",
+          filterText: "لیکلي مقالې",
+          filterDoc: "PDF / DOCX",
+          submitTitle: "نوې مقاله وسپارئ",
+          submitDesc: "ټولې سپارل شوې مقالې د «تر کتنې لاندې» حالت سره خوندي کېږي او له عامه خپرېدو مخکې د مجلې د مدیر لخوا کتل کېږي.",
+          labelArticleType: "د سپارنې ډول",
+          typeText: "لیکلې مقاله",
+          typeDoc: "سند مقاله (PDF / DOCX)",
+          labelTitle: "د مقالې سرلیک *",
+          labelContent: "د مقالې متن *",
+          labelFile: "فایل پورته کړئ (PDF یا DOCX، اعظمي ۱۵ MB) *",
+          labelAbstract: "لنډیز / چکیده (د سند فایلونو لپاره اختیاري)",
+          labelFullName: "بشپړ نوم",
+          labelEmail: "بریښنالیک پته",
+          labelPassword: "پټنوم",
+          labelProfilePhoto: "د پروفایل انځور (JPG, PNG, WebP — اعظمي ۳ MB)",
+          myArticlesTitle: "زما سپارل شوې مقالې",
+          adminTitle: "د مدیر ډشبورډ",
+          profileTitle: "پروفایل او د حساب تنظیمات",
+          statusPending: "تر کتنې لاندې",
+          statusApproved: "تایید شوې",
+          statusRejected: "رد شوې",
+          aboutTitle: "د مجلې په اړه",
+          aboutP1: "د کندهار پوهنتون د عامه ادارې او پالیسۍ پوهنځي علمي مجله د علمي څېړنو، ښې حکومتولۍ، عامه پالیسۍ شننې او اداري پرمختګ د پیاوړتیا لپاره کار کوي.",
+          aboutMissionTitle: "موخه او ساحه",
+          aboutMissionText: "موږ په پښتو، دري او انګلیسي ژبو اصلي څېړنیزې مقالې، پالیسي یادښتونه او تحلیلي لیکنې خپروو.",
+          aboutReviewTitle: "د کتنې او خپرېدو بهیر",
+          aboutReviewText: "هره سپارل شوې مقاله د انتظار حالت ته ځي او د مدیرانو له تایید وروسته په عامه توګه خپرېږي.",
+          aboutInstTitle: "اداري تړاو",
+          footerCopy: "د افغانستان اسلامي امارت · د لوړو زده کړو وزارت · د علمي مجلې پورټل",
+          noArticles: "تر اوسه هیڅ تایید شوې مقاله نشته.",
+          noMyArticles: "تاسو تر اوسه کومه مقاله نه ده سپارلې.",
+          noAdminArticles: "په دې فلټر کې کومه مقاله نشته.",
+          loginRequired: "مهرباني وکړئ د دوام لپاره ننوتئ یا نوی حساب جوړ کړئ.",
+          commentsTitle: "نظرونه",
+          commentPlaceholder: "خپل علمي نظر ولیکئ...",
+          noComments: "تر اوسه کوم نظر نشته.",
+          linkCopied: "د مقالې لینک کاپي شو.",
+          fileTooLarge: "د فایل اندازه له ۱۵ MB څخه زیاته ده.",
+          invalidFileType: "یوازې PDF او DOCX فایلونه منل کېږي.",
+          avatarTooLarge: "د پروفایل انځور باید له ۳ MB څخه کم وي.",
+          loading: "د پورته کېدو په حال کې...",
+          authorCol: "لیکوال",
+          titleCol: "سرلیک",
+          typeCol: "ډول",
+          statusCol: "حالت",
+          dateCol: "نېټه",
+          actionsCol: "کړنې",
+          memberSince: "د غړیتوب نېټه",
+          roleLabel: "رول"
+        },
+        fa: {
+          instHierarchy: "امارت اسلامی افغانستان · وزارت تحصیلات عالی",
+          instCountry: "امارت اسلامی افغانستان",
+          instMinistry: "وزارت تحصیلات عالی",
+          instUniversity: "پوهنتون کندهار",
+          instFaculty: "پوهنځی اداره و پالیسی عامه — مجله علمی",
+          instFacultyShort: "پوهنځی اداره و پالیسی عامه",
+          themeLight: "روشن",
+          themeGrey: "خاکستری",
+          themeDark: "تاریک",
+          navHome: "صفحه اصلی",
+          navSubmit: "ارسال مقاله",
+          navMyArticles: "مقالات من",
+          navAbout: "درباره مجله",
+          navAdmin: "داشبورد مدیر",
+          navProfile: "پروفایل",
+          btnLogin: "ورود",
+          btnRegister: "ثبت نام",
+          btnLogout: "خروج",
+          btnRefresh: "تازه‌سازی",
+          btnSubmit: "ارسال برای بررسی",
+          btnClear: "پاک کردن",
+          btnSaveProfile: "ذخیره تغییرات",
+          btnRead: "مطالعه مقاله",
+          btnDownload: "دانلود فایل",
+          btnShare: "کپی لینک",
+          btnApprove: "تأیید",
+          btnReject: "رد کردن",
+          btnDelete: "حذف",
+          btnLike: "پسندیدن",
+          btnLiked: "پسندیده شد",
+          btnPostComment: "ثبت دیدگاه",
+          heroTitle: "پژوهش‌های علمی در بخش اداره و پالیسی عامه",
+          heroSubtitle: "مقالات علمی تأیید شده، تحلیل‌های پالیسی و پژوهش‌های اکادمیک استادان و پژوهشگران پوهنتون کندهار را مطالعه کنید.",
+          heroCtaSubmit: "ارسال مقاله",
+          heroCtaAbout: "اطلاعات بیشتر",
+          searchPlaceholder: "جستجوی مقالات تأیید شده بر اساس عنوان یا نویسنده...",
+          filterAll: "همه",
+          filterText: "مقالات متنی",
+          filterDoc: "PDF / DOCX",
+          submitTitle: "ارسال مقاله جدید",
+          submitDesc: "تمام مقالات ارسالی با وضعیت «در انتظار بررسی» ثبت شده و قبل از نشر عمومی توسط مدیر مجله بررسی می‌شوند.",
+          labelArticleType: "نوع ارسال",
+          typeText: "مقاله متنی",
+          typeDoc: "مقاله سندی (PDF / DOCX)",
+          labelTitle: "عنوان مقاله *",
+          labelContent: "متن مقاله *",
+          labelFile: "بارگذاری سند (PDF یا DOCX، حداکثر ۱۵ MB) *",
+          labelAbstract: "چکیده کوتاه (اختیاری برای فایل‌های سندی)",
+          labelFullName: "نام کامل",
+          labelEmail: "آدرس ایمیل",
+          labelPassword: "رمز عبور",
+          labelProfilePhoto: "تصویر پروفایل (JPG, PNG, WebP — حداکثر ۳ MB)",
+          myArticlesTitle: "مقالات ارسالی من",
+          adminTitle: "داشبورد مدیر",
+          profileTitle: "پروفایل و تنظیمات حساب",
+          statusPending: "در انتظار",
+          statusApproved: "تأیید شده",
+          statusRejected: "رد شده",
+          aboutTitle: "درباره مجله",
+          aboutP1: "مجله علمی پوهنځی اداره و پالیسی عامه پوهنتون کندهار در راستای گسترش پژوهش‌های اکادمیک، حکومت‌داری خوب، تحلیل پالیسی عامه و اصلاحات اداری فعالیت می‌کند.",
+          aboutMissionTitle: "رسالت و حوزه فعالیت",
+          aboutMissionText: "این مجله مقالات پژوهشی، گزارش‌های پالیسی و یادداشت‌های تحلیلی را به زبان‌های دری، پشتو و انگلیسی منتشر می‌کند.",
+          aboutReviewTitle: "فرآیند بررسی و نشر",
+          aboutReviewText: "هر مقاله ارسالی ابتدا در وضعیت انتظار قرار می‌گیرد و پس از تأیید مدیران مجله در دسترس عموم قرار خواهد گرفت.",
+          aboutInstTitle: "وابستگی سازمانی",
+          footerCopy: "امارت اسلامی افغانستان · وزارت تحصیلات عالی · پورتال مجله علمی",
+          noArticles: "هنوز هیچ مقاله تأیید شده‌ای ثبت نشده است.",
+          noMyArticles: "شما هنوز هیچ مقاله‌ای ارسال نکرده‌اید.",
+          noAdminArticles: "مقاله‌ای با این فیلتر یافت نشد.",
+          loginRequired: "لطفاً برای ادامه وارد حساب خود شوید یا ثبت‌نام کنید.",
+          commentsTitle: "دیدگاه‌ها",
+          commentPlaceholder: "دیدگاه علمی خود را بنویسید...",
+          noComments: "هنوز دیدگاهی ثبت نشده است.",
+          linkCopied: "لینک مقاله کپی شد.",
+          fileTooLarge: "حجم فایل بیشتر از ۱۵ MB است.",
+          invalidFileType: "تنها فایل‌های PDF و DOCX مجاز هستند.",
+          avatarTooLarge: "حجم تصویر پروفایل باید کمتر از ۳ MB باشد.",
+          loading: "در حال بارگذاری...",
+          authorCol: "نویسنده",
+          titleCol: "عنوان",
+          typeCol: "نوع",
+          statusCol: "وضعیت",
+          dateCol: "تاریخ",
+          actionsCol: "عملیات",
+          memberSince: "تاریخ عضویت",
+          roleLabel: "نقش"
+        }
       };
-      d.append(x);
-    }
-    return d;
-  }) : [el('p','meta',T('noComments'))]));
-}
-$('c-form').onsubmit = async e => {
-  e.preventDefault();
-  const body = $('c-body').value.trim();
-  if (!body) return;
-  if (!profile) return openProfile();
-  $('c-send').disabled = true;
-  try { await post('/rest/v1/comments', {item_id: current.id, name: profile.name, body}); $('c-body').value = ''; loadComments(); loadStats(); }
-  catch(err) { alert(T('socialErr')); }
-  $('c-send').disabled = false;
-};
 
-// ===== پروفایل (یوازې په همدې تليفون کي خوندي کېږي) =====
-let photo = '';
-function paintAva(node, name, pic) {
-  node.style.backgroundImage = pic ? 'url("' + pic + '")' : '';
-  node.textContent = pic ? '' : (name ? [...name][0] : '👤');
-}
-function paintProfile() {
-  const name = profile ? profile.name : '', pic = profile ? profile.photo : '';
-  $('me').hidden = !profile;
-  paintAva($('me-ava'), name, pic); paintAva($('d-ava'), name, pic);
-  $('me-name').textContent = name; $('d-name').textContent = name;
-}
-function openProfile() {
-  photo = profile ? profile.photo : '';
-  $('p-name').value = profile ? profile.name : '';
-  paintAva($('p-ava'), '', photo);
-  $('p-cancel').hidden = !profile;
-  $('profile').showModal();
-}
-$('profile').addEventListener('cancel', e => { if (!profile) e.preventDefault(); });
-$('profile').addEventListener('close', () => { if (!profile) openProfile(); });
-$('p-photo').onchange = () => {
-  const f = $('p-photo').files[0]; if (!f) return;
-  const url = URL.createObjectURL(f), img = new Image();
-  img.onload = () => {
-    const c = el('canvas'); c.width = c.height = 160;
-    const m = Math.min(img.width, img.height);
-    c.getContext('2d').drawImage(img, (img.width-m)/2, (img.height-m)/2, m, m, 0, 0, 160, 160);
-    photo = c.toDataURL('image/jpeg', .8); paintAva($('p-ava'), '', photo);
-    URL.revokeObjectURL(url);
-  };
-  img.src = url;
-};
-$('p-form').onsubmit = e => {
-  e.preventDefault();
-  const name = $('p-name').value.trim(); if (!name) return;
-  profile = {name, photo}; store('profile', JSON.stringify(profile));
-  paintProfile(); $('profile').close();
-};
-$('me').onclick = openProfile;
+      /* =====================================================================
+         3. APPLICATION STATE
+         ===================================================================== */
+      const state = {
+        lang: localStorage.getItem("ku_journal_lang") || "en",
+        theme: localStorage.getItem("ku_journal_theme") || "light",
+        currentView: "home",
+        session: null,
+        profile: null,
+        authMode: "login",
+        submitType: "text",
+        adminFilter: "pending",
+        articlesCache: [],
+        activeArticle: null
+      };
 
-// ===== ادمین =====
-function setToken(t) {
-  token = t;
-  try { t ? sessionStorage.setItem('token', t) : sessionStorage.removeItem('token'); } catch(e) {}
-  $('add').hidden = !t;
-  $('auth-text').textContent = T(t ? 'logout' : 'login');
-  render();
-}
-async function remove(i) {
-  if (!confirm(T('confirm'))) return;
-  try {
-    await api('/rest/v1/items?id=eq.' + i.id, {method:'DELETE'});
-    if (i.file_path) {
-      await api('/storage/v1/object/files/' + i.file_path, {method:'DELETE'});
-      if (i.type === 'pdf') await api('/storage/v1/object/files/' + i.file_path + '.jpg', {method:'DELETE'}).catch(() => {});
-    }
-  } catch(e) { alert(T('noDelete') + e.message); }
-  load();
-}
-$('login-form').onsubmit = async e => {
-  e.preventDefault();
-  try {
-    const d = await post('/auth/v1/token?grant_type=password', {email: $('email').value, password: $('pass').value});
-    setToken(d.access_token); $('pass').value = ''; $('login-box').close();
-  } catch(err) { alert(T('noLogin')); }
-};
-let thumbBlob = null, pick = 0;
-async function showPreview() {
-  const f = $('file').files[0], box = $('preview'), my = ++pick;
-  thumbBlob = null;
-  if (box.firstChild && box.firstChild.src) URL.revokeObjectURL(box.firstChild.src);
-  box.replaceChildren();
-  if (!f) return;
-  const info = el('p','',f.name + ' — ' + (f.size/1048576).toFixed(1) + ' MB');
-  if ($('type').value === 'image') { const m = el('img'); m.src = URL.createObjectURL(f); box.append(m, info); return; }
-  box.append(info);
-  try {
-    const c = await pdfPage({data: await f.arrayBuffer()});
-    const blob = await new Promise(r => c.toBlob(r, 'image/jpeg', .8));
-    if (my !== pick) return;
-    thumbBlob = blob; box.prepend(c);
-  } catch(e) {}
-}
-function typeChanged() {
-  const t = $('type').value;
-  $('file').hidden = t === 'article';
-  $('file').required = t !== 'article';
-  $('file').accept = t === 'image' ? 'image/*' : 'application/pdf';
-  $('file').value = '';
-  $('text').required = t === 'article';
-  showPreview();
-}
-$('type').onchange = typeChanged;
-$('file').onchange = showPreview;
-$('add').onclick = () => { $('add-form').reset(); typeChanged(); $('add-box').showModal(); };
-$('add-form').onsubmit = async e => {
-  e.preventDefault();
-  const type = $('type').value, f = $('file').files[0];
-  let path = null;
-  $('publish').disabled = true; $('publish').textContent = T('uploading');
-  try {
-    if (type !== 'article') {
-      if (f.size > 50 * 1024 * 1024) throw new Error(T('big'));
-      const ext = type === 'pdf' ? 'pdf' : (f.name.split('.').pop() || 'jpg').replace(/[^a-z0-9]/gi,'').toLowerCase();
-      const name = Date.now() + '-' + Math.random().toString(36).slice(2,8) + '.' + ext;
-      await api('/storage/v1/object/files/' + name, {method:'POST', headers:{'Content-Type': f.type}, body: f});
-      path = name;
-      if (type === 'pdf' && thumbBlob) await api('/storage/v1/object/files/' + name + '.jpg', {method:'POST', headers:{'Content-Type':'image/jpeg'}, body: thumbBlob}).catch(() => {});
-    }
-    await post('/rest/v1/items', {type, title: $('title').value, body: $('text').value, file_path: path});
-    $('add-box').close(); load();
-  } catch(err) { alert(T('noPublish') + err.message); }
-  $('publish').disabled = false; $('publish').textContent = T('publish');
-};
+      /* =====================================================================
+         4. UTILITIES (XSS SAFE ESCAPING, TOAST, DATES, TRANSLATIONS)
+         ===================================================================== */
+      function t(key) {
+        return (I18N[state.lang] && I18N[state.lang][key]) || I18N.en[key] || key;
+      }
 
-// ===== مینو، ژبه، رنګ =====
-function setTheme(v) { theme = v; document.documentElement.className = v === 'dark' ? '' : v; $('theme').value = v; store('theme', v); }
-function setLang(v) {
-  lang = v; store('lang', v);
-  document.documentElement.lang = v; document.documentElement.dir = v === 'en' ? 'ltr' : 'rtl';
-  $('lang').value = v; document.title = T('site');
-  document.querySelectorAll('[data-i]').forEach(e => e.textContent = T(e.dataset.i));
-  document.querySelectorAll('[data-p]').forEach(e => e.placeholder = T(e.dataset.p));
-  $('auth-text').textContent = T(token ? 'logout' : 'login');
-  const links = [
-    ['tel:+' + PHONE, T('call'), '#2563eb', '<path d="M5 3h4l2 5-2.5 1.5a12 12 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2z"/>'],
-    ['https://wa.me/' + PHONE, T('wa'), '#1faa53', '<path d="M3 21l1.7-5A9 9 0 1 1 8 19.3z"/><path d="M9 8c0 4 3 7 7 7l1-2-2.5-1-1 1c-1.5-.6-2.5-1.6-3-3l1-1-1-2.5z"/>'],
-    ['https://t.me/' + TELEGRAM, T('tg'), '#229ed9', '<path d="M21 4L3 11l6 2 2 6 3-4 5 4zM9 13l12-9"/>'],
-    ['mailto:' + EMAIL, T('mail'), '#c2410c', '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/>']
-  ];
-  $('links').replaceChildren(...links.map(([h,t,c,icon]) => {
-    const a = el('a','social'), i = el('span');
-    a.href = h; if (h.startsWith('https')) { a.target = '_blank'; a.rel = 'noopener'; }
-    i.style.background = c; i.append(svg(icon));
-    a.append(i, t);
-    return a;
-  }));
-  render();
-}
-function setFilter(t) {
-  filter = t;
-  [...$('tabs').children].forEach(b => b.classList.toggle('on', b.dataset.t === t));
-  render();
-}
-$('tabs').onclick = e => { if (e.target.dataset.t) setFilter(e.target.dataset.t); };
-$('menu-btn').onclick = () => $('drawer').showModal();
-$('drawer').onclick = e => { if (e.target === $('drawer')) $('drawer').close(); };
-document.querySelectorAll('[data-go]').forEach(b => b.onclick = () => { setFilter(b.dataset.go); $('drawer').close(); scrollTo({top:0, behavior:'smooth'}); });
-$('edit-profile').onclick = () => { $('drawer').close(); openProfile(); };
-$('share-site').onclick = () => { $('drawer').close(); share_(T('site'), pageUrl()); };
-$('auth').onclick = () => { $('drawer').close(); token ? setToken(null) : $('login-box').showModal(); };
-document.querySelectorAll('[data-close]').forEach(b => b.onclick = () => b.closest('dialog').close());
-$('theme').onchange = () => setTheme($('theme').value);
-$('lang').onchange = () => setLang($('lang').value);
-$('search').oninput = render;
-$('sort').onchange = render;
+      function escapeHtml(str) {
+        if (str === null || str === undefined) return "";
+        return String(str)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;")
+          .replace(/'/g, "&#39;");
+      }
 
-let shared = new URLSearchParams(location.search).get('post');
-async function load() {
-  try { items = await api('/rest/v1/items?select=*&order=created_at.desc'); loadFailed = false; }
-  catch(e) { loadFailed = true; }
-  render();
-  await loadStats();
-  const found = items.find(i => String(i.id) === shared); shared = null;
-  if (found) { openItem(found); if (!profile) { $('profile').close(); openProfile(); } }
-}
-setTheme(theme); setToken(token); setLang(lang); paintProfile();
-if (!profile) openProfile();
-load();
-</script>
+      function formatDate(iso) {
+        if (!iso) return "—";
+        try {
+          const d = new Date(iso);
+          return d.toLocaleDateString(state.lang === "en" ? "en-US" : "fa-AF", {
+            year: "numeric", month: "short", day: "numeric"
+          });
+        } catch {
+          return String(iso).slice(0, 10);
+        }
+      }
+
+      function formatBytes(bytes) {
+        if (!bytes) return "";
+        if (bytes < 1024) return bytes + " B";
+        if (bytes < 1024 * 1024) return (bytes / 1024).toFixed(1) + " KB";
+        return (bytes / (1024 * 1024)).toFixed(2) + " MB";
+      }
+
+      function initials(name) {
+        const clean = (name || "U").trim();
+        const parts = clean.split(/\s+/);
+        return (parts[0][0] + (parts[1] ? parts[1][0] : "")).toUpperCase();
+      }
+
+      function renderAvatar(url, name, cls = "avatar-sm") {
+        if (url && /^https?:\/\//i.test(url)) {
+          return `<img src="${escapeHtml(url)}" alt="${escapeHtml(name || "User")}" class="${cls}" loading="lazy" />`;
+        }
+        return `<span class="${cls}" aria-hidden="true">${escapeHtml(initials(name))}</span>`;
+      }
+
+      function toast(msg, isError = false) {
+        const container = document.getElementById("toastContainer");
+        const el = document.createElement("div");
+        el.className = "toast" + (isError ? " error" : "");
+        el.textContent = msg;
+        container.appendChild(el);
+        setTimeout(() => el.remove(), 4200);
+      }
+
+      function showBanner(msg, type = "warning") {
+        const b = document.getElementById("globalBanner");
+        b.className = `alert alert-${type}`;
+        b.textContent = msg;
+        b.classList.remove("hidden");
+      }
+
+      function hideBanner() {
+        document.getElementById("globalBanner").classList.add("hidden");
+      }
+
+      function explainSupabaseError(err, fallbackContext = "") {
+        const msg = (err && (err.message || err.error_description)) || String(err);
+        if (/relation .* does not exist|schema cache/i.test(msg)) {
+          return `Database tables are not set up yet. Please run the provided SQL script in your Supabase SQL Editor. (${msg})`;
+        }
+        if (/bucket.*not found/i.test(msg)) {
+          return `Storage bucket not found. Please create the 'avatars' and 'articles' buckets using the provided SQL script. (${msg})`;
+        }
+        if (/row-level security|permission denied|42501/i.test(msg)) {
+          return `Permission denied by Supabase Row Level Security policy. (${msg})`;
+        }
+        return fallbackContext ? `${fallbackContext}: ${msg}` : msg;
+      }
+
+      /* =====================================================================
+         5. LANGUAGE & THEME
+         ===================================================================== */
+      function applyLanguage(lang) {
+        if (!I18N[lang]) lang = "en";
+        state.lang = lang;
+        localStorage.setItem("ku_journal_lang", lang);
+
+        const isRtl = lang === "ps" || lang === "fa";
+        document.documentElement.lang = lang;
+        document.documentElement.dir = isRtl ? "rtl" : "ltr";
+
+        document.querySelectorAll("[data-i18n]").forEach((el) => {
+          el.textContent = t(el.getAttribute("data-i18n"));
+        });
+        document.querySelectorAll("[data-i18n-placeholder]").forEach((el) => {
+          el.placeholder = t(el.getAttribute("data-i18n-placeholder"));
+        });
+        document.querySelectorAll("[data-lang]").forEach((btn) => {
+          btn.classList.toggle("active", btn.getAttribute("data-lang") === lang);
+        });
+
+        updateAuthUI();
+        if (state.currentView === "home") renderApprovedArticles(state.articlesCache);
+        if (state.currentView === "my-articles") loadMyArticles();
+        if (state.currentView === "admin" && isAdmin()) loadAdminArticles();
+      }
+
+      function applyTheme(theme) {
+        if (!["light", "grey", "dark"].includes(theme)) theme = "light";
+        state.theme = theme;
+        localStorage.setItem("ku_journal_theme", theme);
+        document.documentElement.setAttribute("data-theme", theme);
+        document.querySelectorAll("[data-theme-btn]").forEach((btn) => {
+          btn.classList.toggle("active", btn.getAttribute("data-theme-btn") === theme);
+        });
+      }
+
+      /* =====================================================================
+         6. NAVIGATION & MODALS
+         ===================================================================== */
+      function switchView(view) {
+        if (view === "admin" && !isAdmin()) {
+          toast("Administrator access required.", true);
+          return;
+        }
+        state.currentView = view;
+        document.querySelectorAll(".view").forEach((sec) => {
+          sec.classList.toggle("active", sec.id === `view-${view}`);
+        });
+        document.querySelectorAll(".nav-btn").forEach((btn) => {
+          btn.classList.toggle("active", btn.getAttribute("data-view") === view);
+        });
+
+        if (view === "home") loadApprovedArticles();
+        if (view === "submit") updateSubmitAuthNotice();
+        if (view === "my-articles") loadMyArticles();
+        if (view === "admin") loadAdminArticles();
+        if (view === "profile") populateProfileView();
+      }
+
+      function openModal(id) {
+        document.getElementById(id).classList.add("open");
+      }
+      function closeModal(id) {
+        document.getElementById(id).classList.remove("open");
+      }
+
+      function isAdmin() {
+        return !!(state.profile && state.profile.role === "admin");
+      }
+
+      /* =====================================================================
+         7. AUTHENTICATION & PROFILE
+         ===================================================================== */
+      async function refreshSessionAndProfile() {
+        if (!sb) {
+          showBanner("Supabase SDK failed to load. Check your internet connection.", "error");
+          return;
+        }
+        try {
+          const { data: { session }, error } = await sb.auth.getSession();
+          if (error) throw error;
+          state.session = session;
+          if (session && session.user) {
+            await loadUserProfile(session.user);
+          } else {
+            state.profile = null;
+          }
+          hideBanner();
+        } catch (err) {
+          showBanner(explainSupabaseError(err, "Auth Error"), "error");
+        }
+        updateAuthUI();
+        updateSubmitAuthNotice();
+      }
+
+      async function loadUserProfile(user) {
+        const { data, error } = await sb
+          .from("profiles")
+          .select("id, full_name, email, avatar_url, role, created_at")
+          .eq("id", user.id)
+          .maybeSingle();
+
+        if (error) {
+          showBanner(explainSupabaseError(error, "Profile Error"), "warning");
+          state.profile = {
+            id: user.id,
+            full_name: user.user_metadata?.full_name || user.email.split("@")[0],
+            email: user.email,
+            avatar_url: null,
+            role: "user",
+            created_at: user.created_at
+          };
+          return;
+        }
+
+        if (!data) {
+          const fallbackName = user.user_metadata?.full_name || user.email.split("@")[0];
+          const { data: inserted, error: insertErr } = await sb
+            .from("profiles")
+            .insert({ id: user.id, full_name: fallbackName, email: user.email })
+            .select("id, full_name, email, avatar_url, role, created_at")
+            .single();
+          if (insertErr) {
+            showBanner(explainSupabaseError(insertErr, "Profile Creation"), "warning");
+            state.profile = { id: user.id, full_name: fallbackName, email: user.email, role: "user", created_at: user.created_at };
+            return;
+          }
+          state.profile = inserted;
+        } else {
+          state.profile = data;
+        }
+      }
+
+      function updateAuthUI() {
+        const navAuth = document.getElementById("navAuth");
+        const navAdminBtn = document.getElementById("navAdminBtn");
+        const navProfileBtn = document.getElementById("navProfileBtn");
+
+        if (state.session && state.profile) {
+          navProfileBtn.classList.remove("hidden");
+          navAdminBtn.classList.toggle("hidden", !isAdmin());
+          navAuth.innerHTML = `
+            <div class="user-chip" id="userChipBtn" title="${escapeHtml(state.profile.full_name)}">
+              ${renderAvatar(state.profile.avatar_url, state.profile.full_name, "avatar-sm")}
+              <span>${escapeHtml(state.profile.full_name)}</span>
+            </div>
+            <button type="button" class="btn btn-outline btn-sm" id="btnLogoutNav">${escapeHtml(t("btnLogout"))}</button>
+          `;
+          document.getElementById("userChipBtn").addEventListener("click", () => switchView("profile"));
+          document.getElementById("btnLogoutNav").addEventListener("click", handleLogout);
+        } else {
+          navProfileBtn.classList.add("hidden");
+          navAdminBtn.classList.add("hidden");
+          navAuth.innerHTML = `
+            <button type="button" class="btn btn-outline btn-sm" id="btnOpenLoginDyn">${escapeHtml(t("btnLogin"))}</button>
+            <button type="button" class="btn btn-gold btn-sm" id="btnOpenRegisterDyn">${escapeHtml(t("btnRegister"))}</button>
+          `;
+          document.getElementById("btnOpenLoginDyn").addEventListener("click", () => openAuthModal("login"));
+          document.getElementById("btnOpenRegisterDyn").addEventListener("click", () => openAuthModal("register"));
+        }
+      }
+
+      function openAuthModal(mode = "login") {
+        state.authMode = mode;
+        const isReg = mode === "register";
+        document.getElementById("authModalTitle").textContent = isReg ? t("btnRegister") : t("btnLogin");
+        document.getElementById("authSubmitBtn").textContent = isReg ? t("btnRegister") : t("btnLogin");
+        document.getElementById("authNameGroup").classList.toggle("hidden", !isReg);
+        document.getElementById("authFullName").required = isReg;
+        document.getElementById("authTabLogin").className = isReg ? "btn btn-outline btn-sm" : "btn btn-primary btn-sm";
+        document.getElementById("authTabRegister").className = isReg ? "btn btn-primary btn-sm" : "btn btn-outline btn-sm";
+        document.getElementById("authFeedback").innerHTML = "";
+        openModal("authModal");
+      }
+
+      async function handleAuthSubmit(e) {
+        e.preventDefault();
+        if (!sb) return;
+        const feedback = document.getElementById("authFeedback");
+        const btn = document.getElementById("authSubmitBtn");
+        const email = document.getElementById("authEmail").value.trim();
+        const password = document.getElementById("authPassword").value;
+        const fullName = document.getElementById("authFullName").value.trim();
+
+        btn.disabled = true;
+        feedback.innerHTML = "";
+
+        try {
+          if (state.authMode === "register") {
+            const { data, error } = await sb.auth.signUp({
+              email,
+              password,
+              options: { data: { full_name: fullName } }
+            });
+            if (error) throw error;
+            if (data.session) {
+              toast("Account created and signed in.");
+              closeModal("authModal");
+              await refreshSessionAndProfile();
+            } else {
+              feedback.innerHTML = `<div class="alert alert-success">Registration successful. Please check your email to confirm your account, then log in.</div>`;
+            }
+          } else {
+            const { error } = await sb.auth.signInWithPassword({ email, password });
+            if (error) throw error;
+            toast("Welcome back.");
+            closeModal("authModal");
+            await refreshSessionAndProfile();
+          }
+        } catch (err) {
+          feedback.innerHTML = `<div class="alert alert-error">${escapeHtml(explainSupabaseError(err))}</div>`;
+        } finally {
+          btn.disabled = false;
+        }
+      }
+
+      async function handleLogout() {
+        if (!sb) return;
+        await sb.auth.signOut();
+        state.session = null;
+        state.profile = null;
+        updateAuthUI();
+        switchView("home");
+        toast("Signed out.");
+      }
+
+      function populateProfileView() {
+        if (!state.profile) {
+          switchView("home");
+          openAuthModal("login");
+          return;
+        }
+        document.getElementById("profileFullName").value = state.profile.full_name || "";
+        document.getElementById("profileDisplayName").textContent = state.profile.full_name || "—";
+        document.getElementById("profileDisplayEmail").textContent = state.profile.email || "—";
+        document.getElementById("profileDisplayMeta").textContent =
+          `${t("roleLabel")}: ${(state.profile.role || "user").toUpperCase()} · ${t("memberSince")}: ${formatDate(state.profile.created_at)}`;
+
+        const av = document.getElementById("profileAvatarPreview");
+        if (state.profile.avatar_url && /^https?:\/\//i.test(state.profile.avatar_url)) {
+          av.outerHTML = `<img id="profileAvatarPreview" src="${escapeHtml(state.profile.avatar_url)}" class="avatar-lg" alt="Avatar" />`;
+        } else {
+          av.outerHTML = `<div id="profileAvatarPreview" class="avatar-lg">${escapeHtml(initials(state.profile.full_name))}</div>`;
+        }
+      }
+
+      async function handleProfileSave(e) {
+        e.preventDefault();
+        if (!sb || !state.session || !state.profile) return;
+        const btn = document.getElementById("btnSaveProfile");
+        const feedback = document.getElementById("profileFeedback");
+        const newName = document.getElementById("profileFullName").value.trim();
+        const fileInput = document.getElementById("profileAvatarInput");
+        const file = fileInput.files[0];
+
+        btn.disabled = true;
+        feedback.innerHTML = "";
+        let avatarUrl = state.profile.avatar_url;
+
+        try {
+          if (file) {
+            if (file.size > 3 * 1024 * 1024) throw new Error(t("avatarTooLarge"));
+            const ext = (file.name.split(".").pop() || "png").toLowerCase();
+            const path = `${state.session.user.id}/avatar-${Date.now()}.${ext}`;
+            const { error: upErr } = await sb.storage.from("avatars").upload(path, file, { upsert: true });
+            if (upErr) throw upErr;
+            const { data: pub } = sb.storage.from("avatars").getPublicUrl(path);
+            avatarUrl = pub.publicUrl;
+          }
+
+          const { data, error } = await sb
+            .from("profiles")
+            .update({ full_name: newName, avatar_url: avatarUrl, updated_at: new Date().toISOString() })
+            .eq("id", state.session.user.id)
+            .select("id, full_name, email, avatar_url, role, created_at")
+            .single();
+
+          if (error) throw error;
+          state.profile = data;
+          fileInput.value = "";
+          updateAuthUI();
+          populateProfileView();
+          feedback.innerHTML = `<div class="alert alert-success">Profile updated successfully.</div>`;
+        } catch (err) {
+          feedback.innerHTML = `<div class="alert alert-error">${escapeHtml(explainSupabaseError(err))}</div>`;
+        } finally {
+          btn.disabled = false;
+        }
+      }
+
+      /* =====================================================================
+         8. ARTICLE FETCHING & RENDERING (HOME FEED)
+         ===================================================================== */
+      async function loadApprovedArticles() {
+        const container = document.getElementById("articlesContainer");
+        if (!sb) return;
+        container.innerHTML = `<div class="empty-state">${escapeHtml(t("loading"))}</div>`;
+
+        try {
+          const { data: articles, error } = await sb
+            .from("articles")
+            .select(`
+              id, title, article_type, content, file_url, file_name, file_mime, file_size,
+              status, created_at, author_id,
+              profiles:author_id ( id, full_name, avatar_url )
+            `)
+            .eq("status", "approved")
+            .order("created_at", { ascending: false });
+
+          if (error) throw error;
+
+          const ids = (articles || []).map((a) => a.id);
+          const likesMap = {};
+          const commentsMap = {};
+
+          if (ids.length > 0) {
+            const [likesRes, commentsRes] = await Promise.all([
+              sb.from("article_likes").select("article_id, user_id").in("article_id", ids),
+              sb.from("comments").select("article_id").in("article_id", ids)
+            ]);
+            if (!likesRes.error && likesRes.data) {
+              likesRes.data.forEach((l) => {
+                likesMap[l.article_id] = likesMap[l.article_id] || { count: 0, likedByMe: false };
+                likesMap[l.article_id].count++;
+                if (state.session && l.user_id === state.session.user.id) {
+                  likesMap[l.article_id].likedByMe = true;
+                }
+              });
+            }
+            if (!commentsRes.error && commentsRes.data) {
+              commentsRes.data.forEach((c) => {
+                commentsMap[c.article_id] = (commentsMap[c.article_id] || 0) + 1;
+              });
+            }
+          }
+
+          state.articlesCache = (articles || []).map((a) => ({
+            ...a,
+            likes_count: (likesMap[a.id] && likesMap[a.id].count) || 0,
+            liked_by_me: (likesMap[a.id] && likesMap[a.id].likedByMe) || false,
+            comments_count: commentsMap[a.id] || 0
+          }));
+
+          renderApprovedArticles(state.articlesCache);
+          checkUrlArticleParam();
+        } catch (err) {
+          container.innerHTML = `<div class="alert alert-error" style="grid-column:1/-1;">${escapeHtml(explainSupabaseError(err, "Failed to load articles"))}</div>`;
+        }
+      }
+
+      function renderApprovedArticles(list) {
+        const container = document.getElementById("articlesContainer");
+        const q = (document.getElementById("searchInput").value || "").trim().toLowerCase();
+        const typeFilter = document.getElementById("typeFilter").value;
+
+        const filtered = (list || []).filter((a) => {
+          const matchType = typeFilter === "all" || a.article_type === typeFilter;
+          const authorName = (a.profiles && a.profiles.full_name) || "";
+          const matchQ = !q || a.title.toLowerCase().includes(q) || authorName.toLowerCase().includes(q);
+          return matchType && matchQ;
+        });
+
+        if (filtered.length === 0) {
+          container.innerHTML = `<div class="empty-state" style="grid-column:1/-1;">${escapeHtml(t("noArticles"))}</div>`;
+          return;
+        }
+
+        container.innerHTML = filtered.map((a) => {
+          const author = a.profiles || {};
+          const excerpt = a.content ? a.content.slice(0, 180) : (a.file_name || "");
+          return `
+            <article class="article-card">
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+                <span class="badge badge-type">${escapeHtml(a.article_type === "document" ? "PDF / DOCX" : "TEXT")}</span>
+                <span class="author-date">${escapeHtml(formatDate(a.created_at))}</span>
+              </div>
+              <h3 class="article-card-title" data-open-article="${escapeHtml(a.id)}">${escapeHtml(a.title)}</h3>
+              <p class="article-excerpt">${escapeHtml(excerpt)}</p>
+              <div class="author-row">
+                ${renderAvatar(author.avatar_url, author.full_name, "avatar-sm")}
+                <div class="author-meta">
+                  <span class="author-name">${escapeHtml(author.full_name || "Unknown Author")}</span>
+                  ${a.file_name ? `<span class="author-date">${escapeHtml(a.file_name)} ${a.file_size ? `(${escapeHtml(formatBytes(a.file_size))})` : ""}</span>` : ""}
+                </div>
+              </div>
+              <div class="card-footer">
+                <div class="stats-row">
+                  <span>&#10084; ${a.likes_count}</span>
+                  <span>&#128172; ${a.comments_count}</span>
+                </div>
+                <button type="button" class="btn btn-primary btn-sm" data-open-article="${escapeHtml(a.id)}">${escapeHtml(t("btnRead"))}</button>
+              </div>
+            </article>
+          `;
+        }).join("");
+
+        container.querySelectorAll("[data-open-article]").forEach((el) => {
+          el.addEventListener("click", () => {
+            const art = state.articlesCache.find((x) => x.id === el.getAttribute("data-open-article"));
+            if (art) openArticleReader(art);
+          });
+        });
+      }
+
+      /* =====================================================================
+         9. ARTICLE SUBMISSION
+         ===================================================================== */
+      function updateSubmitAuthNotice() {
+        const notice = document.getElementById("submitAuthNotice");
+        const submitBtn = document.getElementById("btnSubmitArticle");
+        if (!state.session) {
+          notice.classList.remove("hidden");
+          notice.innerHTML = `${escapeHtml(t("loginRequired"))} <button type="button" class="btn btn-primary btn-sm" style="margin-inline-start:8px;" id="btnNoticeLogin">${escapeHtml(t("btnLogin"))}</button>`;
+          document.getElementById("btnNoticeLogin").addEventListener("click", () => openAuthModal("login"));
+          submitBtn.disabled = true;
+        } else {
+          notice.classList.add("hidden");
+          submitBtn.disabled = false;
+        }
+      }
+
+      function setSubmitType(type) {
+        state.submitType = type;
+        document.getElementById("tabTypeText").classList.toggle("active", type === "text");
+        document.getElementById("tabTypeDoc").classList.toggle("active", type === "document");
+        document.getElementById("groupTextContent").classList.toggle("hidden", type !== "text");
+        document.getElementById("groupDocUpload").classList.toggle("hidden", type !== "document");
+      }
+
+      async function handleArticleSubmit(e) {
+        e.preventDefault();
+        if (!sb || !state.session) {
+          openAuthModal("login");
+          return;
+        }
+        const btn = document.getElementById("btnSubmitArticle");
+        const feedback = document.getElementById("submitFeedback");
+        const title = document.getElementById("articleTitle").value.trim();
+        const textContent = document.getElementById("articleContent").value.trim();
+        const summary = document.getElementById("articleSummary").value.trim();
+        const file = document.getElementById("articleFile").files[0];
+
+        feedback.innerHTML = "";
+        btn.disabled = true;
+
+        try {
+          if (!title) throw new Error("Article title is required.");
+
+          let fileUrl = null, fileName = null, fileMime = null, fileSize = null;
+          let finalContent = textContent || summary || null;
+
+          if (state.submitType === "text") {
+            if (!textContent) throw new Error("Article content is required for text articles.");
+          } else {
+            if (!file) throw new Error("Please select a PDF or DOCX file to upload.");
+            const ext = (file.name.split(".").pop() || "").toLowerCase();
+            if (!["pdf", "docx"].includes(ext)) throw new Error(t("invalidFileType"));
+            if (file.size > 15 * 1024 * 1024) throw new Error(t("fileTooLarge"));
+
+            const safeName = file.name.replace(/[^a-zA-Z0-9._-]/g, "_");
+            const path = `${state.session.user.id}/${Date.now()}-${safeName}`;
+            const { error: upErr } = await sb.storage.from("articles").upload(path, file, { upsert: false });
+            if (upErr) throw upErr;
+
+            const { data: pub } = sb.storage.from("articles").getPublicUrl(path);
+            fileUrl = pub.publicUrl;
+            fileName = file.name;
+            fileMime = file.type || (ext === "pdf" ? "application/pdf" : "application/vnd.openxmlformats-officedocument.wordprocessingml.document");
+            fileSize = file.size;
+            finalContent = summary || null;
+          }
+
+          const { error } = await sb.from("articles").insert({
+            author_id: state.session.user.id,
+            title,
+            article_type: state.submitType,
+            content: finalContent,
+            file_url: fileUrl,
+            file_name: fileName,
+            file_mime: fileMime,
+            file_size: fileSize,
+            status: "pending"
+          });
+          if (error) throw error;
+
+          document.getElementById("submitArticleForm").reset();
+          document.getElementById("selectedFileInfo").textContent = "";
+          feedback.innerHTML = `<div class="alert alert-success">Article submitted successfully with status "Pending". It will be published after administrator approval.</div>`;
+          toast("Article submitted for review.");
+        } catch (err) {
+          feedback.innerHTML = `<div class="alert alert-error">${escapeHtml(explainSupabaseError(err))}</div>`;
+        } finally {
+          btn.disabled = false;
+        }
+      }
+
+      /* =====================================================================
+         10. MY ARTICLES
+         ===================================================================== */
+      async function loadMyArticles() {
+        const container = document.getElementById("myArticlesContainer");
+        if (!state.session) {
+          container.innerHTML = `<div class="empty-state">${escapeHtml(t("loginRequired"))}</div>`;
+          return;
+        }
+        container.innerHTML = `<div class="empty-state">${escapeHtml(t("loading"))}</div>`;
+        try {
+          const { data, error } = await sb
+            .from("articles")
+            .select("id, title, article_type, content, file_url, file_name, file_mime, file_size, status, created_at, author_id")
+            .eq("author_id", state.session.user.id)
+            .order("created_at", { ascending: false });
+          if (error) throw error;
+
+          if (!data || data.length === 0) {
+            container.innerHTML = `<div class="empty-state">${escapeHtml(t("noMyArticles"))}</div>`;
+            return;
+          }
+
+          container.innerHTML = `
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>${escapeHtml(t("titleCol"))}</th>
+                    <th>${escapeHtml(t("typeCol"))}</th>
+                    <th>${escapeHtml(t("statusCol"))}</th>
+                    <th>${escapeHtml(t("dateCol"))}</th>
+                    <th>${escapeHtml(t("actionsCol"))}</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  ${data.map((a) => `
+                    <tr>
+                      <td><strong>${escapeHtml(a.title)}</strong></td>
+                      <td>${escapeHtml(a.article_type === "document" ? "PDF/DOCX" : "TEXT")}</td>
+                      <td><span class="badge badge-${escapeHtml(a.status)}">${escapeHtml(t("status" + a.status.charAt(0).toUpperCase() + a.status.slice(1)))}</span></td>
+                      <td>${escapeHtml(formatDate(a.created_at))}</td>
+                      <td>
+                        <button type="button" class="btn btn-outline btn-sm" data-view-my="${escapeHtml(a.id)}">${escapeHtml(t("btnRead"))}</button>
+                      </td>
+                    </tr>
+                  `).join("")}
+                </tbody>
+              </table>
+            </div>
+          `;
+
+          container.querySelectorAll("[data-view-my]").forEach((btn) => {
+            btn.addEventListener("click", () => {
+              const art = data.find((x) => x.id === btn.getAttribute("data-view-my"));
+              if (art) openArticleReader({ ...art, profiles: state.profile, likes_count: 0, liked_by_me: false });
+            });
+          });
+        } catch (err) {
+          container.innerHTML = `<div class="alert alert-error">${escapeHtml(explainSupabaseError(err))}</div>`;
+        }
+      }
+
+      /* =====================================================================
+         11. ADMIN DASHBOARD
+         ===================================================================== */
+      async function loadAdminArticles() {
+        const container = document.getElementById("adminContainer");
+        if (!isAdmin()) {
+          container.innerHTML = `<div class="alert alert-error">Administrator permissions required.</div>`;
+          return;
+        }
+        container.innerHTML = `<div class="empty-state">${escapeHtml(t("loading"))}</div>`;
+
+        try {
+          let query = sb
+            .from("articles")
+            .select(`
+              id, title, article_type, content, file_url, file_name, file_mime, file_size,
+              status, created_at, author_id,
+              profiles:author_id ( id, full_name, avatar_url, email )
+            `)
+            .order("created_at", { ascending: false });
+
+          if (state.adminFilter !== "all") query = query.eq("status", state.adminFilter);
+
+          const { data, error } = await query;
+          if (error) throw error;
+
+          if (!data || data.length === 0) {
+            container.innerHTML = `<div class="empty-state">${escapeHtml(t("noAdminArticles"))}</div>`;
+            return;
+          }
+
+          container.innerHTML = `
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>${escapeHtml(t("titleCol"))}</th>
+                    <th>${escapeHtml(t("authorCol"))}</th>
+                    <th>${escapeHtml(t("typeCol"))}</th>
+                    <th>${escapeHtml(t("statusCol"))}</th>
+                    <th>${escapeHtml(t("dateCol"))}</th>
+                    <th>${escapeHtml(t("actionsCol"))}</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  ${data.map((a) => {
+                    const author = a.profiles || {};
+                    return `
+                      <tr>
+                        <td><strong>${escapeHtml(a.title)}</strong></td>
+                        <td>
+                          <div class="author-row">
+                            ${renderAvatar(author.avatar_url, author.full_name, "avatar-sm")}
+                            <span>${escapeHtml(author.full_name || "Unknown")}</span>
+                          </div>
+                        </td>
+                        <td>${escapeHtml(a.article_type === "document" ? "PDF/DOCX" : "TEXT")}</td>
+                        <td><span class="badge badge-${escapeHtml(a.status)}">${escapeHtml(a.status)}</span></td>
+                        <td>${escapeHtml(formatDate(a.created_at))}</td>
+                        <td>
+                          <div class="flex-wrap">
+                            <button type="button" class="btn btn-outline btn-sm" data-admin-read="${escapeHtml(a.id)}">${escapeHtml(t("btnRead"))}</button>
+                            ${a.status !== "approved" ? `<button type="button" class="btn btn-success btn-sm" data-admin-status="approved" data-id="${escapeHtml(a.id)}">${escapeHtml(t("btnApprove"))}</button>` : ""}
+                            ${a.status !== "rejected" ? `<button type="button" class="btn btn-outline btn-sm" data-admin-status="rejected" data-id="${escapeHtml(a.id)}">${escapeHtml(t("btnReject"))}</button>` : ""}
+                            <button type="button" class="btn btn-danger btn-sm" data-admin-delete="${escapeHtml(a.id)}">${escapeHtml(t("btnDelete"))}</button>
+                          </div>
+                        </td>
+                      </tr>
+                    `;
+                  }).join("")}
+                </tbody>
+              </table>
+            </div>
+          `;
+
+          container.querySelectorAll("[data-admin-read]").forEach((btn) => {
+            btn.addEventListener("click", () => {
+              const art = data.find((x) => x.id === btn.getAttribute("data-admin-read"));
+              if (art) openArticleReader(art);
+            });
+          });
+          container.querySelectorAll("[data-admin-status]").forEach((btn) => {
+            btn.addEventListener("click", () => updateArticleStatus(btn.getAttribute("data-id"), btn.getAttribute("data-admin-status")));
+          });
+          container.querySelectorAll("[data-admin-delete]").forEach((btn) => {
+            btn.addEventListener("click", () => deleteArticle(btn.getAttribute("data-admin-delete")));
+          });
+        } catch (err) {
+          container.innerHTML = `<div class="alert alert-error">${escapeHtml(explainSupabaseError(err))}</div>`;
+        }
+      }
+
+      async function updateArticleStatus(id, status) {
+        try {
+          const { error } = await sb
+            .from("articles")
+            .update({ status, updated_at: new Date().toISOString() })
+            .eq("id", id);
+          if (error) throw error;
+          toast(`Article marked as ${status}.`);
+          loadAdminArticles();
+          loadApprovedArticles();
+        } catch (err) {
+          toast(explainSupabaseError(err), true);
+        }
+      }
+
+      async function deleteArticle(id) {
+        if (!confirm("Permanently delete this article?")) return;
+        try {
+          const { error } = await sb.from("articles").delete().eq("id", id);
+          if (error) throw error;
+          toast("Article deleted.");
+          loadAdminArticles();
+          loadApprovedArticles();
+        } catch (err) {
+          toast(explainSupabaseError(err), true);
+        }
+      }
+
+      /* =====================================================================
+         12. ARTICLE READER, PDF/DOCX PREVIEW, LIKES, COMMENTS, SHARE
+         ===================================================================== */
+      async function openArticleReader(article) {
+        state.activeArticle = article;
+        const author = article.profiles || {};
+        document.getElementById("readerTitle").textContent = article.title;
+
+        const isPdf = article.file_url && (/\.pdf(\?|$)/i.test(article.file_url) || article.file_mime === "application/pdf");
+        const isDocx = article.file_url && (/\.docx(\?|$)/i.test(article.file_url) || (article.file_mime || "").includes("wordprocessingml"));
+
+        const shareUrl = `${window.location.origin}${window.location.pathname}?article=${encodeURIComponent(article.id)}`;
+
+        document.getElementById("readerBody").innerHTML = `
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:14px;">
+            <div class="author-row">
+              ${renderAvatar(author.avatar_url, author.full_name, "avatar-md")}
+              <div class="author-meta">
+                <span class="author-name">${escapeHtml(author.full_name || "Unknown Author")}</span>
+                <span class="author-date">${escapeHtml(formatDate(article.created_at))} · <span class="badge badge-${escapeHtml(article.status)}">${escapeHtml(article.status)}</span></span>
+              </div>
+            </div>
+            <div class="flex-wrap">
+              ${article.status === "approved" ? `<button type="button" class="btn ${article.liked_by_me ? "btn-gold" : "btn-outline"} btn-sm" id="btnToggleLike">&#10084; <span id="likeBtnLabel">${escapeHtml(article.liked_by_me ? t("btnLiked") : t("btnLike"))}</span> (<span id="likeCountNum">${article.likes_count || 0}</span>)</button>` : ""}
+              <button type="button" class="btn btn-outline btn-sm" id="btnShareLink">${escapeHtml(t("btnShare"))}</button>
+              ${article.file_url ? `<a href="${escapeHtml(article.file_url)}" target="_blank" rel="noopener noreferrer" download class="btn btn-primary btn-sm">${escapeHtml(t("btnDownload"))}</a>` : ""}
+            </div>
+          </div>
+
+          ${article.content ? `<div class="reader-content">${escapeHtml(article.content)}</div>` : ""}
+
+          ${isPdf ? `<div class="mt-2"><iframe class="preview-frame" src="${escapeHtml(article.file_url)}" title="PDF Preview"></iframe></div>` : ""}
+          ${isDocx ? `<div class="mt-2"><div id="docxPreviewBox" class="docx-preview">${escapeHtml(t("loading"))}</div></div>` : ""}
+
+          ${article.status === "approved" ? `
+            <hr style="border:none;border-top:1px solid var(--border);margin:24px 0 16px;" />
+            <h4 style="margin:0 0 10px;">${escapeHtml(t("commentsTitle"))}</h4>
+            <form id="commentForm" class="form-grid" style="gap:8px;margin-bottom:16px;">
+              <textarea id="commentInput" class="form-control" rows="3" style="min-height:80px;" placeholder="${escapeHtml(t("commentPlaceholder"))}" required></textarea>
+              <div>
+                <button type="submit" class="btn btn-primary btn-sm">${escapeHtml(t("btnPostComment"))}</button>
+              </div>
+            </form>
+            <div id="commentsList" class="comments-list">${escapeHtml(t("loading"))}</div>
+          ` : ""}
+        `;
+
+        openModal("readerModal");
+
+        document.getElementById("btnShareLink").addEventListener("click", async () => {
+          try {
+            await navigator.clipboard.writeText(shareUrl);
+            toast(t("linkCopied"));
+          } catch {
+            prompt("Copy article link:", shareUrl);
+          }
+        });
+
+        if (isDocx) renderDocxPreview(article.file_url);
+
+        if (article.status === "approved") {
+          document.getElementById("btnToggleLike").addEventListener("click", () => toggleLike(article));
+          document.getElementById("commentForm").addEventListener("submit", (e) => postComment(e, article.id));
+          loadComments(article.id);
+        }
+      }
+
+      async function renderDocxPreview(url) {
+        const box = document.getElementById("docxPreviewBox");
+        if (!box) return;
+        try {
+          if (!window.mammoth) throw new Error("DOCX preview library unavailable.");
+          const res = await fetch(url);
+          if (!res.ok) throw new Error("Unable to fetch DOCX file.");
+          const arrayBuffer = await res.arrayBuffer();
+          const result = await window.mammoth.convertToHtml({ arrayBuffer });
+          // Sanitize basic script tags just in case before injecting mammoth HTML
+          const safeHtml = result.value.replace(/<script[\s\S]*?<\/script>/gi, "");
+          box.innerHTML = safeHtml || "Document is empty.";
+        } catch (err) {
+          box.innerHTML = `<div class="alert alert-info">Preview unavailable in this browser (${escapeHtml(err.message)}). Please use the Download button above to view the DOCX file.</div>`;
+        }
+      }
+
+      async function toggleLike(article) {
+        if (!state.session) {
+          openAuthModal("login");
+          return;
+        }
+        try {
+          if (article.liked_by_me) {
+            const { error } = await sb
+              .from("article_likes")
+              .delete()
+              .eq("article_id", article.id)
+              .eq("user_id", state.session.user.id);
+            if (error) throw error;
+            article.liked_by_me = false;
+            article.likes_count = Math.max(0, (article.likes_count || 1) - 1);
+          } else {
+            const { error } = await sb
+              .from("article_likes")
+              .insert({ article_id: article.id, user_id: state.session.user.id });
+            if (error) throw error;
+            article.liked_by_me = true;
+            article.likes_count = (article.likes_count || 0) + 1;
+          }
+          document.getElementById("likeCountNum").textContent = article.likes_count;
+          document.getElementById("likeBtnLabel").textContent = article.liked_by_me ? t("btnLiked") : t("btnLike");
+          document.getElementById("btnToggleLike").className = `btn ${article.liked_by_me ? "btn-gold" : "btn-outline"} btn-sm`;
+          renderApprovedArticles(state.articlesCache);
+        } catch (err) {
+          toast(explainSupabaseError(err), true);
+        }
+      }
+
+      async function loadComments(articleId) {
+        const list = document.getElementById("commentsList");
+        if (!list) return;
+        try {
+          const { data, error } = await sb
+            .from("comments")
+            .select(`
+              id, content, created_at, user_id,
+              profiles:user_id ( id, full_name, avatar_url )
+            `)
+            .eq("article_id", articleId)
+            .order("created_at", { ascending: true });
+          if (error) throw error;
+
+          if (!data || data.length === 0) {
+            list.innerHTML = `<div class="form-hint">${escapeHtml(t("noComments"))}</div>`;
+            return;
+          }
+
+          list.innerHTML = data.map((c) => {
+            const u = c.profiles || {};
+            return `
+              <div class="comment-item">
+                ${renderAvatar(u.avatar_url, u.full_name, "avatar-sm")}
+                <div class="comment-body">
+                  <div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;">
+                    <span class="author-name">${escapeHtml(u.full_name || "User")}</span>
+                    <span class="author-date">${escapeHtml(formatDate(c.created_at))}</span>
+                  </div>
+                  <p class="comment-text">${escapeHtml(c.content)}</p>
+                </div>
+              </div>
+            `;
+          }).join("");
+        } catch (err) {
+          list.innerHTML = `<div class="alert alert-error">${escapeHtml(explainSupabaseError(err))}</div>`;
+        }
+      }
+
+      async function postComment(e, articleId) {
+        e.preventDefault();
+        if (!state.session) {
+          openAuthModal("login");
+          return;
+        }
+        const input = document.getElementById("commentInput");
+        const content = input.value.trim();
+        if (!content) return;
+        try {
+          const { error } = await sb.from("comments").insert({
+            article_id: articleId,
+            user_id: state.session.user.id,
+            content
+          });
+          if (error) throw error;
+          input.value = "";
+          loadComments(articleId);
+          const art = state.articlesCache.find((x) => x.id === articleId);
+          if (art) {
+            art.comments_count = (art.comments_count || 0) + 1;
+            renderApprovedArticles(state.articlesCache);
+          }
+          toast("Comment posted.");
+        } catch (err) {
+          toast(explainSupabaseError(err), true);
+        }
+      }
+
+      function checkUrlArticleParam() {
+        const params = new URLSearchParams(window.location.search);
+        const id = params.get("article");
+        if (!id || state.activeArticle) return;
+        const found = state.articlesCache.find((a) => a.id === id);
+        if (found) openArticleReader(found);
+      }
+
+      /* =====================================================================
+         13. EVENT BINDINGS & INIT
+         ===================================================================== */
+      function bindEvents() {
+        document.querySelectorAll("[data-lang]").forEach((btn) => {
+          btn.addEventListener("click", () => applyLanguage(btn.getAttribute("data-lang")));
+        });
+        document.querySelectorAll("[data-theme-btn]").forEach((btn) => {
+          btn.addEventListener("click", () => applyTheme(btn.getAttribute("data-theme-btn")));
+        });
+        document.querySelectorAll(".nav-btn").forEach((btn) => {
+          btn.addEventListener("click", () => switchView(btn.getAttribute("data-view")));
+        });
+        document.querySelectorAll("[data-goto]").forEach((btn) => {
+          btn.addEventListener("click", () => switchView(btn.getAttribute("data-goto")));
+        });
+        document.querySelectorAll("[data-close-modal]").forEach((btn) => {
+          btn.addEventListener("click", () => closeModal(btn.getAttribute("data-close-modal")));
+        });
+        document.querySelectorAll(".modal-backdrop").forEach((bg) => {
+          bg.addEventListener("click", (e) => {
+            if (e.target === bg) bg.classList.remove("open");
+          });
+        });
+
+        document.getElementById("authTabLogin").addEventListener("click", () => openAuthModal("login"));
+        document.getElementById("authTabRegister").addEventListener("click", () => openAuthModal("register"));
+        document.getElementById("authForm").addEventListener("submit", handleAuthSubmit);
+
+        document.getElementById("btnRefreshFeed").addEventListener("click", loadApprovedArticles);
+        document.getElementById("searchInput").addEventListener("input", () => renderApprovedArticles(state.articlesCache));
+        document.getElementById("typeFilter").addEventListener("change", () => renderApprovedArticles(state.articlesCache));
+
+        document.getElementById("tabTypeText").addEventListener("click", () => setSubmitType("text"));
+        document.getElementById("tabTypeDoc").addEventListener("click", () => setSubmitType("document"));
+        document.getElementById("articleFile").addEventListener("change", (e) => {
+          const f = e.target.files[0];
+          const info = document.getElementById("selectedFileInfo");
+          if (!f) { info.textContent = ""; return; }
+          info.textContent = `${f.name} — ${formatBytes(f.size)}`;
+        });
+        document.getElementById("submitArticleForm").addEventListener("submit", handleArticleSubmit);
+
+        document.getElementById("profileForm").addEventListener("submit", handleProfileSave);
+        document.getElementById("btnLogoutProfile").addEventListener("click", handleLogout);
+
+        document.getElementById("btnRefreshAdmin").addEventListener("click", loadAdminArticles);
+        document.querySelectorAll("[data-admin-filter]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            state.adminFilter = btn.getAttribute("data-admin-filter");
+            document.querySelectorAll("[data-admin-filter]").forEach((b) => {
+              b.className = b === btn ? "btn btn-primary btn-sm" : "btn btn-outline btn-sm";
+            });
+            loadAdminArticles();
+          });
+        });
+
+        if (sb) {
+          sb.auth.onAuthStateChange((_event, session) => {
+            state.session = session;
+            if (session && session.user) {
+              loadUserProfile(session.user).then(() => {
+                updateAuthUI();
+                updateSubmitAuthNotice();
+              });
+            } else {
+              state.profile = null;
+              updateAuthUI();
+              updateSubmitAuthNotice();
+            }
+          });
+        }
+      }
+
+      async function init() {
+        applyTheme(state.theme);
+        applyLanguage(state.lang);
+        bindEvents();
+        await refreshSessionAndProfile();
+        await loadApprovedArticles();
+      }
+
+      init();
+    })();
+  </script>
 </body>
 </html>
